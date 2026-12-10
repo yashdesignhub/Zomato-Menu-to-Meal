@@ -665,50 +665,36 @@ body.deck-mode .deck-pager {
 }
 
 /* Slide 5: User Persona */
-.persona-stage {
+.persona-layout {
   display: grid;
-  grid-template-columns: 1fr 290px 1fr;
-  gap: 22px;
-  align-items: center;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+  align-items: stretch;
 }
 
-.persona-callouts {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.callout-pill {
-  background: var(--cs-red);
-  color: #FFFFFF;
-  padding: 14px 18px;
-  border-radius: 12px;
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.4;
-  box-shadow: 0 8px 20px rgba(226, 55, 68, 0.2);
-}
-
-.persona-card {
+.persona-profile {
   border: 1px solid var(--cs-border);
   border-radius: 20px;
   overflow: hidden;
-  background: var(--cs-surface);
-  box-shadow: var(--cs-shadow);
+  background: var(--cs-surface-alt);
+  display: flex;
+  flex-direction: column;
 }
 
 .persona-photo {
   width: 100%;
-  height: 290px;
+  height: 224px;
   object-fit: cover;
+  object-position: center 20%;
   display: block;
 }
 
 .persona-info {
-  padding: 14px 16px;
+  padding: 16px 18px 18px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
+  flex: 1;
 }
 
 .persona-name-row {
@@ -719,47 +705,91 @@ body.deck-mode .deck-pager {
 }
 
 .persona-name {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .persona-chip {
-  font-size: 11.5px;
+  font-family: var(--cs-mono);
+  font-size: 11px;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: 999px;
-  background: var(--cs-surface-alt);
+  background: var(--cs-surface);
   border: 1px solid var(--cs-border);
   color: var(--cs-ink-sub);
 }
 
 .persona-role {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--cs-red);
+  margin-top: -4px;
+}
+
+.persona-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0;
+  border-top: 1px solid var(--cs-border);
+  border-bottom: 1px solid var(--cs-border);
+}
+
+.persona-spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--cs-ink-muted);
+}
+
+.persona-spec-row strong {
+  color: var(--cs-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.persona-quote {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-left: 3px solid var(--cs-red);
+  background: var(--cs-surface);
+  border-radius: 0 10px 10px 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--cs-ink-sub);
+  font-style: italic;
+}
+
+.persona-quadrants {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.pq-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.pq-num {
+  font-family: var(--cs-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--cs-red-soft);
+  border: 1px solid #F9C6CA;
   color: var(--cs-red);
 }
 
-.flow-strip-dark {
-  background: var(--cs-dark);
+.pq-num.light {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.24);
   color: #FFFFFF;
-  border-radius: 16px;
-  padding: 18px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.flow-strip-link {
-  color: #FFFFFF;
-  font-size: 13.5px;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  align-self: flex-start;
-}
-
-.flow-strip-link:hover {
-  color: #FCA5A5;
 }
 
 /* Slide 6: Journey Map + Empathy Map */
@@ -1203,7 +1233,8 @@ body.deck-mode .deck-pager {
   .grid-research-sec,
   .grid-primary,
   .grid-comp,
-  .persona-stage,
+  .persona-layout,
+  .persona-quadrants,
   .grid-journey,
   .grid-2col {
     grid-template-columns: 1fr;

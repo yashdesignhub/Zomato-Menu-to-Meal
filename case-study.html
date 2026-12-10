@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="case-study.css?v=15" />
+  <link rel="stylesheet" href="case-study.css?v=19" />
 </head>
 <body>
   <header class="cs-toolbar">
@@ -303,33 +303,79 @@
         </div>
       </div>
 
-      <div class="persona-stage">
-        <div class="persona-callouts">
-          <div class="callout-pill">Feels hungry around noon between meetings</div>
-          <div class="callout-pill">Works in a fast-paced office with limited lunch time</div>
-        </div>
-
-        <div class="persona-card">
+      <div class="persona-layout">
+        <!-- Left: Profile Identity Card -->
+        <aside class="persona-profile">
           <img class="persona-photo" src="assets/persona-sneha.jpg" alt="Sneha Sharma, 28 years old Software Engineer" />
           <div class="persona-info">
             <div class="persona-name-row">
               <span class="persona-name">Sneha Sharma</span>
-              <span class="persona-chip">28 years old</span>
+              <span class="persona-chip">28 yrs</span>
             </div>
-            <div class="persona-role">Software Engineer</div>
+            <div class="persona-role">Software Engineer • Hybrid</div>
+
+            <div class="persona-specs">
+              <div class="persona-spec-row"><span>Lunch Window</span><strong>12:00 – 2:30 PM</strong></div>
+              <div class="persona-spec-row"><span>Meal Budget</span><strong>₹150 – ₹350</strong></div>
+              <div class="persona-spec-row"><span>Order Cadence</span><strong>2–3× / week</strong></div>
+            </div>
+
+            <blockquote class="persona-quote">
+              “I waste time deciding lunch every day. If it’s quick and consistent, I’ll order regularly.”
+            </blockquote>
+          </div>
+        </aside>
+
+        <!-- Right: 4 Persona Quadrants -->
+        <div class="persona-quadrants">
+          <div class="cs-card">
+            <div class="pq-head">
+              <span class="pq-num">01</span>
+              <h3 class="cs-card-title">Situation</h3>
+            </div>
+            <ul class="cs-list">
+              <li>Works in a fast-paced hybrid engineering role with back-to-back midday meetings and limited lunch breaks.</li>
+              <li>Feels hungry around noon and starts looking for food last-minute when already pressed for time.</li>
+              <li>Part of the 22–35 urban professional cohort spending ₹150–₹350 per weekday meal.</li>
+            </ul>
+          </div>
+
+          <div class="cs-card">
+            <div class="pq-head">
+              <span class="pq-num">02</span>
+              <h3 class="cs-card-title">Behaviour</h3>
+            </div>
+            <ul class="cs-list">
+              <li>Opens Zomato between 12:00–2:30 PM and scrolls for 5–10 minutes comparing menus and daily discounts.</li>
+              <li>Orders lunch 2–3 times a week inconsistently rather than following a steady weekday routine.</li>
+              <li>Often repeats old orders from 2–3 trusted outlets—or skips lunch—just to avoid deciding.</li>
+            </ul>
+          </div>
+
+          <div class="cs-card red">
+            <div class="pq-head">
+              <span class="pq-num light">03</span>
+              <h3 class="cs-card-title">Frustrations</h3>
+            </div>
+            <ul class="cs-list">
+              <li><strong>Decision Fatigue:</strong> Too many options and menu overload cause hesitation and 25–30% cart drop-offs.</li>
+              <li><strong>Unreliable Delivery &amp; Quality:</strong> Late arrivals between meetings and inconsistent food quality break trust.</li>
+              <li><strong>Offer Confusion &amp; Zero Memory:</strong> Changing prices and repeated searching force starting from scratch daily.</li>
+            </ul>
+          </div>
+
+          <div class="cs-card dark">
+            <div class="pq-head">
+              <span class="pq-num light">04</span>
+              <h3 class="cs-card-title">Need</h3>
+            </div>
+            <ul class="cs-list">
+              <li><strong>Under-90s Weekly Setup:</strong> Pre-plan weekday meals, dietary goals (Veg Only / High Protein), and delivery slots once.</li>
+              <li><strong>On-Time Reliability Signals:</strong> Curated picks from trusted kitchens with clear on-time delivery confidence.</li>
+              <li><strong>Flexible Control &amp; Value:</strong> Easy skip, edit, or 1-tap reorder options paired with predictable LunchPass savings.</li>
+            </ul>
           </div>
         </div>
-
-        <div class="persona-callouts">
-          <div class="callout-pill">Scrolls Zomato for 5–10 minutes deciding what to order</div>
-          <div class="callout-pill">Often repeats old orders to save time</div>
-        </div>
-      </div>
-
-      <div class="flow-strip-dark">
-        <div class="cs-card-title">User Flow</div>
-        <p style="font-size: 13.5px; color: rgba(255,255,255,0.9);">Open App → Quick Setup → Smart Suggestions → Confirm Plan → Pay &amp; Schedule → Receive Lunch → Repeat Weekly</p>
-        <button class="flow-strip-link flow-strip-btn" type="button" data-jump-slide="5">View Full User Flow Chart</button>
       </div>
     </section>
 
