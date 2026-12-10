@@ -319,12 +319,32 @@ function initLunchComposer(): void {
     });
   });
 
+  const phoneScaleBox = getEl<HTMLElement>('phoneScaleBox');
+  const phoneBezel = document.querySelector<HTMLElement>('.phone-bezel');
+  const isEmbed = new URLSearchParams(window.location.search).get('embed') === '1';
+
+  function fitPhoneToViewport(): void {
+    if (isEmbed || !phoneBezel) return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const isNarrow = vw <= 820 || workspace.classList.contains('phone-only');
+    const availH = Math.max(360, vh - 28);
+    const availW = isNarrow ? Math.max(260, vw - 24) : Math.max(260, vw - 444);
+    const scale = Math.min(availH / 860, availW / 406, 1.04);
+
+    phoneScaleBox.style.width = `${Math.round(406 * scale)}px`;
+    phoneScaleBox.style.height = `${Math.round(860 * scale)}px`;
+    phoneBezel.style.transform = `scale(${scale})`;
+  }
+
   // Phone-only mode toggle
   getEl<HTMLButtonElement>('phoneOnlyBtn').addEventListener('click', () => {
     workspace.classList.add('phone-only');
+    fitPhoneToViewport();
   });
   getEl<HTMLButtonElement>('restorePanelsBtn').addEventListener('click', () => {
     workspace.classList.remove('phone-only');
+    fitPhoneToViewport();
   });
 
   // Step 1: Weekday selection
@@ -493,6 +513,8 @@ function initLunchComposer(): void {
   const initialScreen: NavTarget =
     requestedScreen && validTargets.includes(requestedScreen) ? requestedScreen : 'onboarding';
 
+  window.addEventListener('resize', fitPhoneToViewport);
+  fitPhoneToViewport();
   updateBindings();
   updateTrackingStage(1);
   navigateTo(initialScreen);
