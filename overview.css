@@ -1,0 +1,436 @@
+:root {
+  --ov-bg: #F5F6F8;
+  --ov-surface: #FFFFFF;
+  --ov-surface-alt: #F9FAFB;
+  --ov-ink: #18181B;
+  --ov-ink-sub: #52525B;
+  --ov-ink-muted: #71717A;
+  --ov-border: #E4E4E7;
+  --ov-red: #E23744;
+  --ov-red-dark: #C81E2B;
+  --ov-red-soft: #FFF5F5;
+  --ov-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ov-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--ov-font);
+  background: radial-gradient(circle at top right, #FFF1F2 0%, var(--ov-bg) 42%);
+  color: var(--ov-ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top Bar */
+.ov-topbar {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ov-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ov-zomato {
+  font-size: 26px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.05em;
+  color: var(--ov-red);
+}
+
+.ov-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--ov-border);
+}
+
+.ov-product {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ov-ink);
+}
+
+.ov-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ov-badge {
+  font-family: var(--ov-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--ov-surface);
+  border: 1px solid var(--ov-border);
+  color: var(--ov-ink-sub);
+}
+
+.ov-gh-link {
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: var(--ov-surface);
+  border: 1px solid var(--ov-border);
+  color: var(--ov-ink);
+  transition: all 0.15s ease;
+}
+
+.ov-gh-link:hover {
+  border-color: var(--ov-red);
+  color: var(--ov-red);
+}
+
+/* Main Content */
+.ov-main {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 28px 40px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+}
+
+.ov-hero {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.ov-eyebrow {
+  font-family: var(--ov-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ov-red);
+  background: var(--ov-red-soft);
+  border: 1px solid #F9C6CA;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.ov-title {
+  font-size: clamp(32px, 4.5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.ov-lead {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ov-ink-sub);
+}
+
+.ov-metrics {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ov-metric-pill {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ov-ink-sub);
+  background: var(--ov-surface);
+  border: 1px solid var(--ov-border);
+  padding: 6px 13px;
+  border-radius: 999px;
+}
+
+.ov-metric-pill strong {
+  color: var(--ov-ink);
+  font-weight: 800;
+}
+
+/* Two Primary Choice Cards */
+.ov-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ov-card {
+  text-decoration: none;
+  color: inherit;
+  background: var(--ov-surface);
+  border: 1.5px solid var(--ov-border);
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ov-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.1);
+}
+
+.ov-card-proto:hover {
+  border-color: var(--ov-red);
+}
+
+.ov-card-study:hover {
+  border-color: var(--ov-ink);
+}
+
+.ov-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ov-card-num {
+  font-family: var(--ov-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ov-ink-muted);
+}
+
+.ov-card-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.ov-card-tag.red {
+  background: var(--ov-red-soft);
+  border: 1px solid #F9C6CA;
+  color: var(--ov-red);
+}
+
+.ov-card-tag.dark {
+  background: var(--ov-surface-alt);
+  border: 1px solid var(--ov-border);
+  color: var(--ov-ink);
+}
+
+/* Card 1 Preview */
+.ov-preview-proto {
+  background: var(--ov-surface-alt);
+  border: 1px solid var(--ov-border);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ov-preview-hero {
+  background: linear-gradient(135deg, #E23744 0%, #C6212E 100%);
+  color: #FFFFFF;
+  border-radius: 12px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ov-mini-kicker {
+  font-size: 10.5px;
+  opacity: 0.88;
+}
+
+.ov-mini-time {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.ov-mini-status {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.ov-preview-dishes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.ov-dish-thumb {
+  background: #FFFFFF;
+  border: 1px solid var(--ov-border);
+  border-radius: 11px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ov-dish-thumb img {
+  width: 100%;
+  height: 76px;
+  object-fit: cover;
+  display: block;
+}
+
+.ov-dish-thumb span {
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ov-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Card 2 Preview */
+.ov-preview-study {
+  background: var(--ov-surface-alt);
+  border: 1px solid var(--ov-border);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ov-study-persona {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--ov-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.ov-study-persona img {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ov-persona-name {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.ov-persona-sub {
+  font-size: 11.5px;
+  color: var(--ov-ink-muted);
+}
+
+.ov-study-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ov-study-chips span {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--ov-border);
+  color: var(--ov-ink-sub);
+}
+
+/* Card Copy & CTA */
+.ov-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ov-card-title {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.ov-card-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ov-ink-sub);
+}
+
+.ov-card-cta {
+  margin-top: auto;
+  height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  transition: background-color 0.15s ease;
+}
+
+.ov-card-cta.primary {
+  background: var(--ov-red);
+  box-shadow: 0 8px 20px rgba(226, 55, 68, 0.24);
+}
+
+.ov-card-proto:hover .ov-card-cta.primary {
+  background: var(--ov-red-dark);
+}
+
+.ov-card-cta.dark {
+  background: var(--ov-ink);
+  box-shadow: 0 8px 20px rgba(24, 24, 27, 0.16);
+}
+
+.ov-card-study:hover .ov-card-cta.dark {
+  background: #27272A;
+}
+
+/* Footer */
+.ov-footer {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 28px 26px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ov-ink-muted);
+}
+
+@media (max-width: 860px) {
+  .ov-choices {
+    grid-template-columns: 1fr;
+  }
+}

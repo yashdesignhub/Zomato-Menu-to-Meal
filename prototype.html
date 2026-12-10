@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zomato Menu to Meal — Interactive UI Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=17" />
+</head>
+<body>
+  <main class="workspace" id="workspace">
+    <button class="floating-restore" id="restorePanelsBtn" aria-label="Show screen switcher">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+      Show Controls
+    </button>
+    <!-- LEFT PANEL: Screen Switcher -->
+    <aside class="panel-card panel-left">
+      <div class="brand-header">
+        <div class="brand-title">
+          <span class="brand-wordmark">zomato</span>
+          <span class="brand-sub">Menu-to-Meal</span>
+        </div>
+        <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+          <a class="pill-toggle" href="index.html?v=17" style="text-decoration: none;">Overview</a>
+          <a class="pill-toggle" href="case-study.html?v=17" style="text-decoration: none;">Case Study</a>
+          <button class="pill-toggle" id="phoneOnlyBtn">Phone Only</button>
+        </div>
+      </div>
+      <p class="panel-desc">
+        Interactive prototype fixing visual hierarchy, color contrast, state clarity, copy bugs, and card mismatches across all 9 screens.
+      </p>
+
+      <nav class="nav-list" id="screenNav" aria-label="Screen selector">
+        <button class="nav-item active" data-target="onboarding">
+          <span class="nav-num">1</span>
+          <span class="nav-meta">
+            <span class="nav-label">Splash &amp; Onboarding</span>
+            <span class="nav-sub">Welcome hero &amp; value props</span>
+          </span>
+        </button>
+        <button class="nav-item" data-target="step1">
+          <span class="nav-num">2</span>
+          <span class="nav-meta">
+            <span class="nav-label">Quick Setup 1/4: Weekdays</span>
+            <span class="nav-sub">Clear active/inactive day pills</span>
+          </span>
+        </button>
+        <button class="nav-item" data-target="step2">
+          <span class="nav-num">3</span>
+          <span class="nav-meta">
+            <span class="nav-label">Quick Setup 2/4: Delivery Time</span>
+            <span class="nav-sub">Clean radio cards + PM labels</span>
+          </span>
+        </button>
+        <button class="nav-item" data-target="step3">
+          <span class="nav-num">4</span>
+          <span class="nav-meta">
+            <span class="nav-label">Quick Setup 3/4: Dietary</span>
+            <span class="nav-sub">Contrast fix &amp; smart exclusion</span>
+          </span>
+        </button>
+        <button class="nav-item" data-target="step4">
+          <span class="nav-num">5</span>
+          <span class="nav-meta">
+            <span class="nav-label">Quick Setup 4/4: Budget</span>
+            <span class="nav-sub">₹ currency units &amp; final CTA</span>
+          </span>
+        </button>
+        <button class="nav-item" data-target="home">
+          <span class="nav-num">6</span>
+          <span class="nav-meta">
+            <span class="nav-label">This Week's Lunches</span>
+            <span class="nav-sub">Matched dish photos &amp; ratings</span>
+          </span>
+        </button>
+        <button class="nav-item" data-target="pay-per-order">
+          <span class="nav-num">7</span>
+          <span class="nav-meta">
+            <span class="nav-label">Checkout: Pay-per-order</span>
+            <span class="nav-sub">Stable card order &amp; clean summary</span>
+          </span>
+        </button>
+        <button class="nav-item" data-target="pay-lunchpass">
+          <span class="nav-num">8</span>
+          <span class="nav-meta">
+            <span class="nav-label">Checkout: LunchPass</span>
+            <span class="nav-sub">No badge overlap &amp; clear savings</span>
+          </span>
+        </button>
+        <button class="nav-item" data-target="tracking">
+          <span class="nav-num">9</span>
+          <span class="nav-meta">
+            <span class="nav-label">Order Tracking</span>
+            <span class="nav-sub">Continuous timeline &amp; clean hero</span>
+          </span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- CENTER STAGE: iPhone 15 Pro Frame (390x844) -->
+    <section class="phone-stage" aria-label="Mobile prototype viewport">
+      <div class="phone-bezel">
+        <div class="phone-screen" id="phoneScreen">
+          <!-- iOS Status Bar -->
+          <header class="status-bar on-red" id="statusBar">
+            <span class="tabular">9:41</span>
+            <div class="dynamic-island" aria-hidden="true"></div>
+            <div class="status-icons" aria-hidden="true">
+              <!-- Signal -->
+              <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor">
+                <rect x="0" y="8" width="3" height="4" rx="1"/>
+                <rect x="4.5" y="5.5" width="3" height="6.5" rx="1"/>
+                <rect x="9" y="3" width="3" height="9" rx="1"/>
+                <rect x="13.5" y="0" width="3" height="12" rx="1"/>
+              </svg>
+              <!-- Wifi -->
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M1.5 4.2C5.2 0.9 10.8 0.9 14.5 4.2"/>
+                <path d="M4.2 7.1C6.4 5.1 9.6 5.1 11.8 7.1"/>
+                <circle cx="8" cy="10.2" r="1.2" fill="currentColor" stroke="none"/>
+              </svg>
+              <!-- Battery -->
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none">
+                <rect x="0.8" y="0.8" width="20" height="10.4" rx="2.8" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.55"/>
+                <rect x="2.5" y="2.4" width="16.6" height="7.2" rx="1.6" fill="currentColor"/>
+                <path d="M22 4.2V7.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.55"/>
+              </svg>
+            </div>
+          </header>
+
+          <!-- Screen Viewport -->
+          <div class="screen-viewport">
+
+            <!-- ==========================================
+                 SCREEN 1: ONBOARDING / SPLASH
+                 ========================================== -->
+            <div class="screen screen-onboarding active" id="screen-onboarding">
+              <div class="onb-body">
+                <div class="onb-brand">
+                  <div class="onb-logo">zomato</div>
+                  <span class="onb-tag">Weekday Menu-to-Meal</span>
+                </div>
+
+                <div class="onb-art-card" aria-hidden="true">
+                  <svg viewBox="0 0 320 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="320" height="196" rx="18" fill="#FFF7F2"/>
+                    <path d="M22 162C22 110 66 44 136 44C185 44 205 68 238 68C276 68 298 106 298 162H22Z" fill="#FFE8DE"/>
+                    <!-- Phone Plan Card -->
+                    <rect x="158" y="26" width="96" height="136" rx="14" fill="#FFFFFF" stroke="#E23744" stroke-width="3"/>
+                    <rect x="190" y="32" width="32" height="4" rx="2" fill="#E5E7EB"/>
+                    <rect x="169" y="46" width="74" height="14" rx="7" fill="#FDECEC"/>
+                    <rect x="176" y="51" width="38" height="4" rx="2" fill="#E23744"/>
+                    <!-- Mini Meal Nodes -->
+                    <circle cx="184" cy="80" r="11" fill="#FDE68A"/>
+                    <circle cx="184" cy="80" r="6" fill="#D97706"/>
+                    <rect x="200" y="75" width="36" height="4" rx="2" fill="#1C1C1C"/>
+                    <rect x="200" y="82" width="24" height="3" rx="1.5" fill="#9CA3AF"/>
+
+                    <circle cx="184" cy="108" r="11" fill="#BBF7D0"/>
+                    <circle cx="184" cy="108" r="6" fill="#16A34A"/>
+                    <rect x="200" y="103" width="36" height="4" rx="2" fill="#1C1C1C"/>
+                    <rect x="200" y="110" width="28" height="3" rx="1.5" fill="#9CA3AF"/>
+
+                    <circle cx="184" cy="136" r="11" fill="#FECACA"/>
+                    <circle cx="184" cy="136" r="6" fill="#E23744"/>
+                    <rect x="200" y="131" width="32" height="4" rx="2" fill="#1C1C1C"/>
+                    <rect x="200" y="138" width="22" height="3" rx="1.5" fill="#9CA3AF"/>
+
+                    <!-- Clock -->
+                    <circle cx="122" cy="40" r="15" fill="#FFFFFF" stroke="#E23744" stroke-width="2.5"/>
+                    <path d="M122 32V40L128 43" stroke="#E23744" stroke-width="2.5" stroke-linecap="round"/>
+
+                    <!-- Person Ordering -->
+                    <circle cx="80" cy="60" r="12" fill="#1F2937"/>
+                    <path d="M68 62C68 54 74 49 82 50C88 51 92 56 91 63" fill="#1F2937"/>
+                    <circle cx="84" cy="63" r="8" fill="#FBBF8B"/>
+                    <rect x="70" y="73" width="24" height="42" rx="10" fill="#F59E0B"/>
+                    <path d="M88 82L110 92" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+                    <rect x="108" y="84" width="10" height="16" rx="2.5" fill="#1F2937"/>
+                    <rect x="73" y="112" width="8" height="44" rx="4" fill="#D97706"/>
+                    <rect x="84" y="112" width="8" height="44" rx="4" fill="#B45309"/>
+                    <rect x="71" y="154" width="14" height="7" rx="3.5" fill="#1F2937"/>
+                    <rect x="84" y="154" width="14" height="7" rx="3.5" fill="#1F2937"/>
+
+                    <!-- Stacked Bowls -->
+                    <ellipse cx="44" cy="153" rx="18" ry="8" fill="#E23744"/>
+                    <ellipse cx="44" cy="144" rx="15" ry="7" fill="#F59E0B"/>
+                    <circle cx="40" cy="139" r="4" fill="#22C55E"/>
+                    <circle cx="48" cy="138" r="4" fill="#EF4444"/>
+
+                    <!-- Delivery Scooter -->
+                    <circle cx="272" cy="153" r="8" fill="#1F2937"/>
+                    <circle cx="298" cy="153" r="8" fill="#1F2937"/>
+                    <path d="M270 151H296L290 135H278L270 151Z" fill="#E23744"/>
+                    <rect x="262" y="128" width="14" height="12" rx="3" fill="#CB202D"/>
+                    <path d="M290 135L295 123H302" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/>
+
+                    <!-- Ground line -->
+                    <line x1="18" y1="162" x2="302" y2="162" stroke="#F2C8B8" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+
+                <div class="onb-copy">
+                  <h1 class="onb-headline">Set once. Eat smart all week.</h1>
+                  <p class="onb-desc">
+                    Auto-schedule curated weekday lunches delivered in your exact time slot with guaranteed reliability.
+                  </p>
+                  <div class="onb-chips">
+                    <span class="onb-chip">Scheduled Slots</span>
+                    <span class="onb-chip">Curated Nutrition</span>
+                    <span class="onb-chip">Save 15% Weekly</span>
+                  </div>
+                </div>
+
+                <div class="onb-footer">
+                  <button class="btn-white" data-go="step1">
+                    Start Composing
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                  <button class="onb-secondary-link" data-go="home">Already have a plan? View This Week</button>
+                  <p class="onb-proof">Trusted by 50,000+ working professionals</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ==========================================
+                 SCREEN 2: QUICK SETUP STEP 1 OF 4 (WEEKDAYS)
+                 ========================================== -->
+            <div class="screen" id="screen-step1">
+              <div class="setup-header">
+                <div class="setup-top-row">
+                  <button class="icon-btn" data-go="onboarding" aria-label="Back to welcome">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <div class="setup-title-group">
+                    <div class="setup-title">Quick Setup</div>
+                    <div class="setup-step-label">Step 1 of 4</div>
+                  </div>
+                  <button class="icon-btn" data-go="home" aria-label="Skip to home">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                  </button>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-seg filled"></div>
+                  <div class="progress-seg"></div>
+                  <div class="progress-seg"></div>
+                  <div class="progress-seg"></div>
+                </div>
+              </div>
+
+              <div class="screen-scroll">
+                <div class="setup-body">
+                  <div class="step-badge-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+                  </div>
+                  <h2 class="step-heading">Select Weekdays</h2>
+                  <p class="step-subtitle">Choose which days you want lunch delivered to your desk.</p>
+
+                  <div class="weekday-presets">
+                    <button class="preset-chip" id="presetAllDays">All Weekdays (5)</button>
+                    <button class="preset-chip" id="presetMwf">Mon / Wed / Fri</button>
+                  </div>
+
+                  <div class="weekday-row" id="weekdayRow">
+                    <button class="day-pill selected" data-day="Mon"><span>Mon</span><span class="day-dot"></span></button>
+                    <button class="day-pill selected" data-day="Tue"><span>Tue</span><span class="day-dot"></span></button>
+                    <button class="day-pill selected" data-day="Wed"><span>Wed</span><span class="day-dot"></span></button>
+                    <button class="day-pill selected" data-day="Thu"><span>Thu</span><span class="day-dot"></span></button>
+                    <button class="day-pill selected" data-day="Fri"><span>Fri</span><span class="day-dot"></span></button>
+                  </div>
+
+                  <div class="selection-card">
+                    <div class="selection-header">
+                      <span>Your Selection</span>
+                      <span class="tabular" data-bind="daysCount">5 days/week</span>
+                    </div>
+                    <div class="selection-rows">
+                      <div class="selection-row">
+                        <span class="selection-key">Days</span>
+                        <span class="selection-val" data-bind="days">Mon, Tue, Wed, Thu, Fri</span>
+                      </div>
+                      <div class="selection-row">
+                        <span class="selection-key">Time</span>
+                        <span class="selection-val empty" data-bind="timeStep1">Not selected yet</span>
+                      </div>
+                      <div class="selection-row">
+                        <span class="selection-key">Dietary</span>
+                        <span class="selection-val empty" data-bind="dietStep1">Not selected yet</span>
+                      </div>
+                      <div class="selection-row">
+                        <span class="selection-key">Budget</span>
+                        <span class="selection-val empty" data-bind="budgetStep1">Not selected yet</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sticky-footer">
+                <button class="btn-primary" id="step1Continue" data-go="step2">
+                  Continue
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- ==========================================
+                 SCREEN 3: QUICK SETUP STEP 2 OF 4 (TIME)
+                 ========================================== -->
+            <div class="screen" id="screen-step2">
+              <div class="setup-header">
+                <div class="setup-top-row">
+                  <button class="icon-btn" data-go="step1" aria-label="Back to weekdays">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <div class="setup-title-group">
+                    <div class="setup-title">Quick Setup</div>
+                    <div class="setup-step-label">Step 2 of 4</div>
+                  </div>
+                  <button class="icon-btn" data-go="home" aria-label="Skip to home">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                  </button>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-seg filled"></div>
+                  <div class="progress-seg filled"></div>
+                  <div class="progress-seg"></div>
+                  <div class="progress-seg"></div>
+                </div>
+              </div>
+
+              <div class="screen-scroll">
+                <div class="setup-body">
+                  <div class="step-badge-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  </div>
+                  <h2 class="step-heading">Delivery Time</h2>
+                  <p class="step-subtitle">When should we deliver your lunch?</p>
+
+                  <div class="option-stack" id="timeOptions">
+                    <button class="radio-card" data-time="12:00 – 12:45 PM">
+                      <span class="radio-left">
+                        <span class="radio-title-row">
+                          <span class="radio-title tabular">12:00 – 12:45 PM</span>
+                          <span class="micro-badge">94% On-Time</span>
+                        </span>
+                        <span class="radio-sub">Early lunch slot • Less traffic</span>
+                      </span>
+                      <span class="radio-circle"></span>
+                    </button>
+
+                    <button class="radio-card selected" data-time="12:30 – 1:15 PM">
+                      <span class="radio-left">
+                        <span class="radio-title-row">
+                          <span class="radio-title tabular">12:30 – 1:15 PM</span>
+                          <span class="micro-badge popular">Most Popular</span>
+                        </span>
+                        <span class="radio-sub">Peak office lunch window</span>
+                      </span>
+                      <span class="radio-circle"></span>
+                    </button>
+
+                    <button class="radio-card" data-time="1:00 – 1:45 PM">
+                      <span class="radio-left">
+                        <span class="radio-title-row">
+                          <span class="radio-title tabular">1:00 – 1:45 PM</span>
+                        </span>
+                        <span class="radio-sub">Relaxed afternoon window</span>
+                      </span>
+                      <span class="radio-circle"></span>
+                    </button>
+                  </div>
+
+                  <div class="selection-card">
+                    <div class="selection-header"><span>Your Selection</span></div>
+                    <div class="selection-rows">
+                      <div class="selection-row">
+                        <span class="selection-key">Days</span>
+                        <span class="selection-val" data-bind="days">Mon, Tue, Wed, Thu, Fri</span>
+                      </div>
+                      <div class="selection-row">
+                        <span class="selection-key">Time</span>
+                        <span class="selection-val tabular" data-bind="time">12:30 – 1:15 PM</span>
+                      </div>
+                      <div class="selection-row">
+                        <span class="selection-key">Dietary</span>
+                        <span class="selection-val empty" data-bind="dietStep2">Not selected yet</span>
+                      </div>
+                      <div class="selection-row">
+                        <span class="selection-key">Budget</span>
+                        <span class="selection-val empty" data-bind="budgetStep2">Not selected yet</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sticky-footer">
+                <button class="btn-primary" data-go="step3">
+                  Continue
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- ==========================================
+                 SCREEN 4: QUICK SETUP STEP 3 OF 4 (DIETARY)
+                 ========================================== -->
+            <div class="screen" id="screen-step3">
+              <div class="setup-header">
+                <div class="setup-top-row">
+                  <button class="icon-btn" data-go="step2" aria-label="Back to delivery time">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <div class="setup-title-group">
+                    <div class="setup-title">Quick Setup</div>
+                    <div class="setup-step-label">Step 3 of 4</div>
+                  </div>
+                  <button class="icon-btn" data-go="home" aria-label="Skip to home">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                  </button>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-seg filled"></div>
+                  <div class="progress-seg filled"></div>
+                  <div class="progress-seg filled"></div>
+                  <div class="progress-seg"></div>
+                </div>
+              </div>
+
+              <div class="screen-scroll">
+                <div class="setup-body">
+                  <div class="step-badge-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+                  </div>
+                  <h2 class="step-heading">Dietary Preferences</h2>
+                  <p class="step-subtitle">Select one or more goals to personalize your weekly menu.</p>
+
+                  <div class="diet-grid" id="dietGrid">
+                    <button class="diet-card selected" data-diet="Veg Only">
+                      <div class="diet-top">
+                        <span class="diet-icon">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                        </span>
+                        <span class="diet-check">✓</span>
+                      </div>
+                      <span class="diet-label">Veg Only</span>
+                      <span class="diet-sub">100% pure vegetarian kitchens</span>
+                    </button>
+
+                    <button class="diet-card" data-diet="No Preference">
+                      <div class="diet-top">
+                        <span class="diet-icon">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>
+                        </span>
+                        <span class="diet-check"></span>
+                      </div>
+                      <span class="diet-label">No Preference</span>
+                      <span class="diet-sub">Both veg &amp; non-veg meals</span>
+                    </button>
+
+                    <button class="diet-card" data-diet="Light & Fresh">
+                      <div class="diet-top">
+                        <span class="diet-icon">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-4 8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 4 8 8 12Z"/></svg>
+                        </span>
+                        <span class="diet-check"></span>
+                      </div>
+                      <span class="diet-label">Light &amp; Fresh</span>
+                      <span class="diet-sub">Under 450 kcal • Salads &amp; wraps</span>
+                    </button>
+
+                    <button class="diet-card selected" data-diet="High Protein">
+                      <div class="diet-top">
+                        <span class="diet-icon">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        </span>
+                        <span class="diet-check">✓</span>
+                      </div>
+                      <span class="diet-label">High Protein</span>
+                      <span class="diet-sub">30g+ protein balanced bowls</span>
+                    </button>
+                  </div>
+
+                  <div class="selection-card">
+                    <div class="selection-header"><span>Your Selection</span></div>
+                    <div class="selection-rows">
+                      <div class="selection-row">
+                        <span class="selection-key">Days</span>
+                        <span class="selection-val" data-bind="days">Mon, Tue, Wed, Thu, Fri</span>
+                      </div>
+                      <div class="selection-row">
+                        <span class="selection-key">Time</span>
+                        <span class="selection-val tabular" data-bind="time">12:30 – 1:15 PM</span>
+                      </div>
+                      <div class="selection-row">
+                        <span class="selection-key">Dietary</span>
+                        <span class="selection-val" data-bind="diet">Veg Only, High Protein</span>
+                      </div>
+                      <div class="selection-row">
+                        <span class="selection-key">Budget</span>
+                        <span class="selection-val empty" data-bind="budgetStep3">Not selected yet</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sticky-footer">
+                <button class="btn-primary" data-go="step4">
+                  Continue
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- ==========================================
+                 SCREEN 5: QUICK SETUP STEP 4 OF 4 (BUDGET)
+                 ========================================== -->
+            <div class="screen" id="screen-step4">
+              <div class="setup-header">
+                <div class="setup-top-row">
+                  <button class="icon-btn" data-go="step3" aria-label="Back to dietary preferences">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <div class="setup-title-group">
+                    <div class="setup-title">Quick Setup</div>
+                    <div class="setup-step-label">Step 4 of 4</div>
+                  </div>
+                  <button class="icon-btn" data-go="home" aria-label="Skip to home">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                  </button>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-seg filled"></div>
+                  <div class="progress-seg filled"></div>
+                  <div class="progress-seg filled"></div>
+                  <div class="progress-seg filled"></div>
+                </div>
+              </div>
+
+              <div class="screen-scroll">
+                <div class="setup-body">
+                  <div class="step-badge-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                  </div>
+                  <h2 class="step-heading">Budget Range</h2>
+                  <p class="step-subtitle">Set your preferred price cap per meal.</p>
+
+                  <div class="option-stack" id="budgetOptions">
+                    <button class="radio-card" data-budget="Up to ₹150 / meal" data-price="149">
+                      <span class="radio-left">
+                        <span class="radio-title-row">
+                          <span class="radio-title tabular">Up to ₹150 / meal</span>
+                        </span>
+                        <span class="radio-sub">Everyday thalis, wraps &amp; home-style bowls</span>
+                      </span>
+                      <span class="radio-circle"></span>
+                    </button>
+
+                    <button class="radio-card selected" data-budget="Up to ₹250 / meal" data-price="249">
+                      <span class="radio-left">
+                        <span class="radio-title-row">
+                          <span class="radio-title tabular">Up to ₹250 / meal</span>
+                          <span class="micro-badge popular">Recommended</span>
+                        </span>
+                        <span class="radio-sub">High-protein bowls &amp; curated combos</span>
+                      </span>
+                      <span class="radio-circle"></span>
+                    </button>
+
+                    <button class="radio-card" data-budget="Up to ₹300 / meal" data-price="299">
+                      <span class="radio-left">
+                        <span class="radio-title-row">
+                          <span class="radio-title tabular">Up to ₹300 / meal</span>
+                        </span>
+                        <span class="radio-sub">Chef specials &amp; gourmet kitchens</span>
+                      </span>
+                      <span class="radio-circle"></span>
+                    </button>
+                  </div>
+
+                  <div class="selection-card">
+                    <div class="selection-header"><span>Your Selection</span></div>
+                    <div class="selection-rows">
+                      <div class="selection-row">
+                        <span class="selection-key">Days</span>
+                        <span class="selection-val" data-bind="days">Mon, Tue, Wed, Thu, Fri</span>
+                      </div>
+                      <div class="selection-row">
+                        <span class="selection-key">Time</span>
+                        <span class="selection-val tabular" data-bind="time">12:30 – 1:15 PM</span>
+                      </div>
+                      <div class="selection-row">
+                        <span class="selection-key">Dietary</span>
+                        <span class="selection-val" data-bind="diet">Veg Only, High Protein</span>
+                      </div>
+                      <div class="selection-row">
+                        <span class="selection-key">Budget</span>
+                        <span class="selection-val tabular" data-bind="budget">Up to ₹250 / meal</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sticky-footer">
+                <button class="btn-primary" data-go="home">
+                  Build My Lunch Plan
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- ==========================================
+                 SCREEN 6: HOME / THIS WEEK'S LUNCHES
+                 ========================================== -->
+            <div class="screen" id="screen-home">
+              <header class="app-topbar">
+                <div class="topbar-brand">
+                  <span class="topbar-zomato">zomato</span>
+                  <span class="topbar-feature">Menu-to-Meal</span>
+                </div>
+                <button class="avatar-btn" id="profileBtn" aria-label="Account profile">YA</button>
+              </header>
+
+              <div class="screen-scroll home-scroll">
+                <!-- Next Lunch Hero Card -->
+                <div class="next-lunch-card">
+                  <div class="next-top">
+                    <span class="next-kicker">Next Scheduled Lunch</span>
+                    <span class="status-pill-confirmed">
+                      <span class="dot"></span>
+                      Confirmed
+                    </span>
+                  </div>
+                  <div class="next-time tabular">Tue, 12:30 PM</div>
+                  <div class="next-dish-line">Protein Power Bowl • FitBites Kitchen</div>
+                  <div class="next-meta-row">
+                    <span class="next-meta-item tabular">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                      ETA 25 mins
+                    </span>
+                    <span class="next-meta-item tabular">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                      94% On-Time Reliability
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Section Header -->
+                <div class="section-head">
+                  <h2 class="section-title">This Week's Lunches</h2>
+                  <button class="link-action" data-go="step1">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    Edit Plan
+                  </button>
+                </div>
+
+                <!-- Card 1: Protein Power Bowl -->
+                <article class="meal-card">
+                  <div class="meal-media">
+                    <img src="assets/protein-power-bowl.jpg" alt="Protein Power Bowl with grilled chicken, quinoa, avocado, and cherry tomatoes" />
+                    <div class="meal-scrim-bottom"></div>
+                    <span class="badge-slot tabular">Tue • 12:30 PM</span>
+                    <button class="bookmark-btn" aria-label="Bookmark Protein Power Bowl" data-bookmark>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                    </button>
+                    <span class="offer-tag">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="m9 15 6-6"/><circle cx="9.5" cy="9.5" r=".5" fill="currentColor"/><circle cx="14.5" cy="14.5" r=".5" fill="currentColor"/></svg>
+                      70% OFF up to ₹120
+                    </span>
+                    <span class="eta-tag tabular">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                      25–32 mins
+                    </span>
+                  </div>
+                  <div class="meal-body">
+                    <div class="meal-title-row">
+                      <div class="meal-title-wrap">
+                        <span class="diet-indicator non-veg" title="Contains chicken"></span>
+                        <h3 class="meal-name">Protein Power Bowl</h3>
+                      </div>
+                      <span class="rating-pill tabular">4.7 ★</span>
+                    </div>
+                    <div class="meal-sub-row">
+                      <span>FitBites Kitchen • 2.3 km</span>
+                      <span class="meal-price tabular">₹249 • ₹250–₹550</span>
+                    </div>
+                    <div class="meal-metrics">
+                      <div class="metric-cell">
+                        <span class="metric-icon">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2c.5 5 5 6.5 5 11a5 5 0 1 1-10 0c0-2.5 1.5-4.5 2.5-6 0 2 1.5 3 2.5 3 0-3 0-5 0-8z"/></svg>
+                        </span>
+                        <div>
+                          <span class="metric-val tabular">450 kcal</span>
+                          <span class="metric-lbl">Calories</span>
+                        </div>
+                      </div>
+                      <div class="metric-cell">
+                        <span class="metric-icon">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </span>
+                        <div>
+                          <span class="metric-val tabular">94%</span>
+                          <span class="metric-lbl">On-Time</span>
+                        </div>
+                      </div>
+                      <div class="metric-cell">
+                        <span class="metric-icon">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        </span>
+                        <div>
+                          <span class="metric-val tabular">34g</span>
+                          <span class="metric-lbl">Protein</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Card 2: Mediterranean Herb Paneer Bowl -->
+                <article class="meal-card">
+                  <div class="meal-media">
+                    <img src="assets/mediterranean-bowl.jpg" alt="Mediterranean Herb Paneer Bowl with grilled paneer, brown rice, hummus, and olives" />
+                    <div class="meal-scrim-bottom"></div>
+                    <span class="badge-promoted">Promoted • Wed Slot</span>
+                    <button class="bookmark-btn" aria-label="Bookmark Mediterranean Paneer Bowl" data-bookmark>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                    </button>
+                    <span class="offer-tag">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="m9 15 6-6"/></svg>
+                      50% OFF up to ₹100
+                    </span>
+                    <span class="eta-tag tabular">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                      22–28 mins
+                    </span>
+                  </div>
+                  <div class="meal-body">
+                    <div class="meal-title-row">
+                      <div class="meal-title-wrap">
+                        <span class="diet-indicator" title="Pure Veg"></span>
+                        <h3 class="meal-name">Mediterranean Paneer Bowl</h3>
+                      </div>
+                      <span class="rating-pill tabular">4.6 ★</span>
+                    </div>
+                    <div class="meal-sub-row">
+                      <span>GreenCraft Kitchen • 1.8 km</span>
+                      <span class="meal-price tabular">₹229 • ₹200–₹400</span>
+                    </div>
+                    <div class="meal-metrics">
+                      <div class="metric-cell">
+                        <span class="metric-icon">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2c.5 5 5 6.5 5 11a5 5 0 1 1-10 0c0-2.5 1.5-4.5 2.5-6 0 2 1.5 3 2.5 3 0-3 0-5 0-8z"/></svg>
+                        </span>
+                        <div>
+                          <span class="metric-val tabular">410 kcal</span>
+                          <span class="metric-lbl">Calories</span>
+                        </div>
+                      </div>
+                      <div class="metric-cell">
+                        <span class="metric-icon">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </span>
+                        <div>
+                          <span class="metric-val tabular">96%</span>
+                          <span class="metric-lbl">On-Time</span>
+                        </div>
+                      </div>
+                      <div class="metric-cell">
+                        <span class="metric-icon">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+                        </span>
+                        <div>
+                          <span class="metric-val">Pure Veg</span>
+                          <span class="metric-lbl">Dietary</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="home-dock">
+                <button class="btn-secondary-dock" id="teamOrdersBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  Team Orders
+                </button>
+                <button class="btn-primary-dock" data-go="pay-per-order">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  1-Tap Order
+                </button>
+              </div>
+            </div>
+
+            <!-- ==========================================
+                 SCREENS 7 & 8: CHOOSE PAYMENT METHOD
+                 ========================================== -->
+            <div class="screen" id="screen-payment">
+              <header class="page-header">
+                <button class="icon-btn" data-go="home" aria-label="Back to weekly lunches">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <h1 class="page-header-title">Choose Payment Method</h1>
+                <button class="link-action" data-go="step1">Edit</button>
+              </header>
+
+              <div class="screen-scroll payment-scroll">
+                <div class="pay-stack" id="payStack">
+                  <!-- Option 1: Pay-per-order (never jumps!) -->
+                  <button class="pay-card selected" data-plan="pay-per-order" id="payCardPerOrder">
+                    <div class="pay-top">
+                      <div class="pay-title-group">
+                        <span class="pay-icon-box">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                        </span>
+                        <span class="pay-name">Pay-per-order</span>
+                      </div>
+                      <span class="pay-check" aria-hidden="true">✓</span>
+                    </div>
+                    <p class="pay-desc">Pay as you go for scheduled days. Flexible and easy to pause anytime.</p>
+                    <div class="pay-price-row">
+                      <span class="pay-price tabular">₹249</span>
+                      <span class="pay-unit">per meal</span>
+                    </div>
+                  </button>
+
+                  <!-- Option 2: LunchPass Subscription (stable position!) -->
+                  <button class="pay-card" data-plan="lunchpass" id="payCardLunchPass">
+                    <div class="pay-top">
+                      <div class="pay-title-group">
+                        <span class="pay-icon-box">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        </span>
+                        <span class="pay-name">LunchPass Subscription</span>
+                      </div>
+                      <span class="pay-check" aria-hidden="true"></span>
+                    </div>
+                    <p class="pay-desc">Weekly pass with locked delivery windows and priority kitchen prep.</p>
+                    <div class="pay-price-row">
+                      <span class="pay-price tabular">₹211</span>
+                      <span class="pay-unit">per meal</span>
+                      <span class="pay-strike tabular">₹249</span>
+                      <span class="save-badge">SAVE 15%</span>
+                    </div>
+                    <div class="pay-perks">
+                      <span class="perk-pill">Priority Delivery</span>
+                      <span class="perk-pill">Guaranteed Slot</span>
+                    </div>
+                  </button>
+                </div>
+
+                <!-- Clean Neutral Order Summary -->
+                <div class="summary-card">
+                  <div class="summary-head">
+                    <span class="summary-title">Order Summary</span>
+                    <button class="link-action" data-go="step1">Edit Plan</button>
+                  </div>
+                  <div class="summary-line">
+                    <span class="lbl">Number of lunches</span>
+                    <span class="val tabular" id="summaryLunches">5 lunches</span>
+                  </div>
+                  <div class="summary-line">
+                    <span class="lbl">Price per meal</span>
+                    <span class="val tabular" id="summaryUnitPrice">₹249</span>
+                  </div>
+                  <div class="summary-line">
+                    <span class="lbl">Delivery time</span>
+                    <span class="val tabular" id="summaryTime">12:30 – 1:15 PM</span>
+                  </div>
+                  <div class="summary-line">
+                    <span class="lbl">Delivery days</span>
+                    <span class="val" id="summaryDays">Mon – Fri</span>
+                  </div>
+                  <div class="summary-line savings" id="summarySavingsRow" style="display: none;">
+                    <span class="lbl">LunchPass savings (15%)</span>
+                    <span class="val tabular" id="summarySavings">-₹190</span>
+                  </div>
+                  <div class="summary-total-row">
+                    <div>
+                      <div class="total-lbl">Total</div>
+                      <div class="total-sub" id="summaryBillingNote">Charged per meal after prep</div>
+                    </div>
+                    <div class="total-amt tabular" id="summaryTotal">₹1,245</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sticky-footer">
+                <button class="btn-primary" id="confirmPlanBtn" data-go="tracking">
+                  Confirm &amp; Lock Plan • <span class="tabular" id="ctaTotal">₹1,245</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ==========================================
+                 SCREEN 9: ORDER TRACKING
+                 ========================================== -->
+            <div class="screen" id="screen-tracking">
+              <header class="page-header">
+                <button class="icon-btn" data-go="home" aria-label="Go home">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <h1 class="page-header-title">Order Tracking</h1>
+                <button class="link-action" id="simulateStepBtn">Next Stage</button>
+              </header>
+
+              <div class="screen-scroll tracking-scroll">
+                <!-- Clean Kitchen Art Card (no text overlay obscuring art!) -->
+                <div class="tracking-art-card">
+                  <div class="tracking-art-wrap" aria-hidden="true">
+                    <svg viewBox="0 0 320 126" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect width="320" height="126" rx="12" fill="#FFF1F2"/>
+                      <!-- Prep Counter -->
+                      <rect x="20" y="92" width="280" height="22" rx="8" fill="#FFE4E6"/>
+                      <!-- Cutting Board -->
+                      <rect x="34" y="54" width="76" height="44" rx="8" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+                      <circle cx="56" cy="72" r="9" fill="#EF4444"/>
+                      <circle cx="80" cy="78" r="9" fill="#EF4444"/>
+                      <circle cx="92" cy="65" r="7" fill="#22C55E"/>
+                      <!-- Chef Pan -->
+                      <circle cx="164" cy="64" r="24" fill="#374151"/>
+                      <circle cx="164" cy="64" r="18" fill="#1F2937"/>
+                      <circle cx="164" cy="64" r="11" fill="#B45309"/>
+                      <path d="M185 52L206 38" stroke="#374151" stroke-width="6" stroke-linecap="round"/>
+                      <!-- Fresh Bowl -->
+                      <circle cx="246" cy="68" r="24" fill="#FFFFFF" stroke="#E23744" stroke-width="3"/>
+                      <circle cx="246" cy="68" r="17" fill="#DCFCE7"/>
+                      <circle cx="240" cy="63" r="5" fill="#EF4444"/>
+                      <circle cx="253" cy="66" r="5" fill="#F59E0B"/>
+                      <circle cx="244" cy="74" r="5" fill="#16A34A"/>
+                      <!-- Steam lines -->
+                      <path d="M156 30C156 24 162 24 162 18" stroke="#E23744" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.5"/>
+                      <path d="M170 30C170 24 176 24 176 18" stroke="#E23744" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.5"/>
+                    </svg>
+                  </div>
+                  <div class="tracking-info-strip" id="trackingBannerText">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E23744" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Live map tracking unlocks once out for delivery
+                  </div>
+                </div>
+
+                <!-- Estimated Arrival Hero -->
+                <div class="eta-hero-card">
+                  <div class="eta-top">
+                    <div>
+                      <div class="eta-kicker" id="etaKicker">Estimated Arrival</div>
+                      <div class="eta-value tabular" id="etaValue">25–32 mins</div>
+                    </div>
+                    <div class="eta-clock-badge">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    </div>
+                  </div>
+                  <div class="eta-progress-bg">
+                    <div class="eta-progress-fill" id="etaProgressFill" style="width: 45%;"></div>
+                  </div>
+                  <div class="eta-confidence-row">
+                    <span>FitBites Kitchen • Protein Power Bowl</span>
+                    <span class="confidence-pill tabular">96% On-Time</span>
+                  </div>
+                </div>
+
+                <!-- Order Status Timeline -->
+                <div class="timeline-card">
+                  <div class="timeline-heading">
+                    <span>Order Status</span>
+                    <span class="micro-badge" id="trackingLiveBadge">In Kitchen</span>
+                  </div>
+                  <div class="timeline-list" id="timelineList">
+                    <div class="timeline-step done" data-stage="0">
+                      <div class="timeline-rail">
+                        <div class="timeline-node">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                      </div>
+                      <div class="timeline-content">
+                        <div class="timeline-title">Order Received</div>
+                        <div class="timeline-time tabular">9:41 AM</div>
+                      </div>
+                    </div>
+
+                    <div class="timeline-step current" data-stage="1">
+                      <div class="timeline-rail">
+                        <div class="timeline-node">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                        </div>
+                      </div>
+                      <div class="timeline-content">
+                        <div class="timeline-title">Being Prepared</div>
+                        <div class="timeline-time">Now • Freshly packing</div>
+                      </div>
+                    </div>
+
+                    <div class="timeline-step upcoming" data-stage="2">
+                      <div class="timeline-rail">
+                        <div class="timeline-node">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+                        </div>
+                      </div>
+                      <div class="timeline-content">
+                        <div class="timeline-title">Out for Delivery</div>
+                        <div class="timeline-time tabular">Est. 10:05 AM</div>
+                      </div>
+                    </div>
+
+                    <div class="timeline-step upcoming" data-stage="3">
+                      <div class="timeline-rail">
+                        <div class="timeline-node">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+                        </div>
+                      </div>
+                      <div class="timeline-content">
+                        <div class="timeline-title">Delivered</div>
+                        <div class="timeline-time tabular">Est. 10:20 AM</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sticky-footer">
+                <button class="btn-secondary-dock" style="width: 100%;" data-go="home">
+                  ← Back to This Week's Lunches
+                </button>
+              </div>
+            </div>
+
+          </div><!-- /.screen-viewport -->
+
+          <!-- Toast inside phone -->
+          <div class="toast" id="phoneToast" role="status" aria-live="polite"></div>
+
+          <!-- Home Indicator -->
+          <div class="home-indicator-wrap" id="homeIndicatorWrap">
+            <div class="home-indicator on-red" id="homeIndicator"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="dist/app.js?v=17"></script>
+</body>
+</html>

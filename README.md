@@ -18,7 +18,8 @@ Interactive mobile web prototype and low-fidelity wireframes for the **Zomato We
 
 - `src/types.ts`, `src/app.ts`, `src/wireframes.ts`, `src/flow.ts`, `src/design-system.ts`, `src/case-study.ts` — Strict TypeScript source (`tsconfig.json`)
 - `dist/` — Compiled ES2020 modules loaded by all HTML pages
-- `index.html`, `styles.css` — Interactive mobile prototype (`390×844` viewport + screen switcher + Phone Only mode)
+- `index.html`, `overview.css` — Project Overview landing page with two entry options (Interactive Prototype & Case Study)
+- `prototype.html`, `styles.css` — Interactive mobile prototype (`390×844` viewport + screen switcher + Phone Only mode)
 - `case-study.html`, `case-study.css` — Complete 13-slide UI/UX Case Study presentation (including embedded User Flow, Lo-Fi Wireframes, Design System, and Working Prototype previews)
 - `design-system.html`, `design-system.css` — Interactive Design System & UI Component Library sharing `styles.css` tokens and components
 - `flow.html`, `flow.css` — Interactive end-to-end User Flow chart with decision gates, loops, and prototype deep-links

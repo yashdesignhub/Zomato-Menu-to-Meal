@@ -218,7 +218,7 @@ function initUserFlow(): void {
 
     if (meta.prototypeTarget && meta.prototypeLabel) {
       protoLinkEl.style.display = 'inline-flex';
-      protoLinkEl.href = `index.html?screen=${meta.prototypeTarget}&v=7`;
+      protoLinkEl.href = `prototype.html?screen=${meta.prototypeTarget}&v=17`;
       protoLinkEl.textContent = `${meta.prototypeLabel} →`;
     } else {
       protoLinkEl.style.display = 'none';
