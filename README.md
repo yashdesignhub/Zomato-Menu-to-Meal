@@ -16,13 +16,14 @@ Interactive mobile web prototype and low-fidelity wireframes for the **Zomato We
 
 ## Tech & Files
 
-- `src/types.ts`, `src/app.ts`, `src/wireframes.ts`, `src/flow.ts`, `src/design-system.ts` — Strict TypeScript source (`tsconfig.json`)
-- `dist/` — Compiled ES2020 modules loaded by `index.html`, `wireframes.html`, `flow.html`, and `design-system.html`
+- `src/types.ts`, `src/app.ts`, `src/wireframes.ts`, `src/flow.ts`, `src/design-system.ts`, `src/case-study.ts` — Strict TypeScript source (`tsconfig.json`)
+- `dist/` — Compiled ES2020 modules loaded by all HTML pages
 - `index.html`, `styles.css` — Interactive mobile prototype (`390×844` viewport + screen switcher + Phone Only mode)
-- `wireframes.html`, `wireframes.css` — Monochrome low-fidelity wireframes board for all 9 screens
-- `flow.html`, `flow.css` — Interactive end-to-end User Flow chart with decision gates, loops, and prototype deep-links
+- `case-study.html`, `case-study.css` — 10-slide UI/UX Case Study presentation (Scroll View & interactive Slide Deck modes)
 - `design-system.html`, `design-system.css` — Interactive Design System & UI Component Library sharing `styles.css` tokens and components
-- `assets/` — Dish photography (`protein-power-bowl.jpg`, `mediterranean-bowl.jpg`)
+- `flow.html`, `flow.css` — Interactive end-to-end User Flow chart with decision gates, loops, and prototype deep-links
+- `wireframes.html`, `wireframes.css` — Monochrome low-fidelity wireframes board for all 9 screens
+- `assets/` — Dish photography (`protein-power-bowl.jpg`, `mediterranean-bowl.jpg`) and persona portrait (`persona-sneha.jpg`)
 
 ## Development & Preview
 

@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zomato Menu to Meal — UI UX Case Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="case-study.css?v=10" />
+</head>
+<body>
+  <header class="cs-toolbar">
+    <div class="cs-brand">
+      <span class="cs-badge">CASE STUDY</span>
+      <div>
+        <div class="cs-top-title">Zomato Menu to Meal</div>
+        <div class="cs-top-sub">10-Slide UI/UX Case Study Presentation</div>
+      </div>
+    </div>
+    <div class="cs-controls">
+      <div class="cs-mode-group" role="group" aria-label="View mode">
+        <button class="cs-mode-btn active" id="scrollModeBtn" type="button">Scroll View</button>
+        <button class="cs-mode-btn" id="deckModeBtn" type="button">Slide Deck</button>
+      </div>
+      <a class="cs-link" href="design-system.html?v=9">Design System</a>
+      <a class="cs-link" href="flow.html?v=9">User Flow</a>
+      <a class="cs-link" href="wireframes.html?v=9">Lo-Fi Wireframes</a>
+      <a class="cs-link" href="index.html?v=9">← Hi-Fi Prototype</a>
+    </div>
+  </header>
+
+  <nav class="cs-rail" aria-label="Case study sections">
+    <button class="cs-rail-pill active" type="button">01 Cover</button>
+    <button class="cs-rail-pill" type="button">02 Secondary Research</button>
+    <button class="cs-rail-pill" type="button">03 Primary Research</button>
+    <button class="cs-rail-pill" type="button">04 Competitor Analysis</button>
+    <button class="cs-rail-pill" type="button">05 User Persona</button>
+    <button class="cs-rail-pill" type="button">06 Journey &amp; Empathy Map</button>
+    <button class="cs-rail-pill" type="button">07 True Problem Statement</button>
+    <button class="cs-rail-pill" type="button">08 Product Ideation</button>
+    <button class="cs-rail-pill" type="button">09 Usability Testing</button>
+    <button class="cs-rail-pill" type="button">10 Working Prototype</button>
+  </nav>
+
+  <main class="cs-deck">
+
+    <!-- SLIDE 01: COVER -->
+    <section class="cs-slide cs-cover active-slide" id="slide-1">
+      <div class="cover-kicker">UI UX CASE STUDY</div>
+      <div class="cover-logo">zomato</div>
+      <p class="cover-sub">Creating a lunch experience that removes daily decision fatigue for busy urban professionals.</p>
+    </section>
+
+    <!-- SLIDE 02: SECONDARY RESEARCH -->
+    <section class="cs-slide" id="slide-2">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">02 / 10</span>
+          <h2 class="slide-pill-title">Secondary Research</h2>
+        </div>
+      </div>
+
+      <div class="goal-banner">
+        <strong>Goal:</strong> Understand how users currently decide and order weekday lunches, identify gaps in existing food delivery experiences, and uncover opportunities to design a faster, more reliable, and low-effort lunch solution.
+      </div>
+
+      <div class="grid-research-sec">
+        <div class="col-stack">
+          <div class="cs-card red">
+            <h3 class="cs-card-title">Market Landscape &amp; Consumer Behavior</h3>
+            <ul class="cs-list">
+              <li>India’s online food delivery market expected to reach $26B by 2030.</li>
+              <li>Zomato and Swiggy control 90%+ of the market.</li>
+              <li>Weekday lunches (12–3 PM) drive ~40% of orders.</li>
+              <li>25–30% cart drop-offs due to indecision and menu overload.</li>
+              <li>Office-goers prefer 2–3 trusted restaurants.</li>
+            </ul>
+          </div>
+
+          <div class="cs-card">
+            <h3 class="cs-card-title">Target User Cohort</h3>
+            <ul class="cs-list">
+              <li>Age: 22–35</li>
+              <li>Profile: Urban professionals working onsite or hybrid</li>
+              <li>Meal budget: ₹150–₹350</li>
+              <li>Lunch time: 12:00–2:30 PM</li>
+            </ul>
+          </div>
+
+          <div class="cs-card">
+            <h3 class="cs-card-title">Pain Points</h3>
+            <ul class="cs-list">
+              <li>Too many options → decision paralysis</li>
+              <li>Lunch decisions interrupt work</li>
+              <li>Fear of bad meals → same outlets</li>
+              <li>Repeated searching, no learning</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="stat-dark-panel">
+          <div class="stat-block">
+            <div class="stat-icon-ring" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg>
+            </div>
+            <div class="stat-kicker">Weekdays</div>
+            <div class="stat-pill">40%</div>
+            <div class="stat-caption">All online food orders</div>
+          </div>
+
+          <div class="stat-block">
+            <div class="stat-icon-ring" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M4 16h16"/><path d="M6 16a6 6 0 0 1 12 0"/><path d="M12 10V7"/><path d="M10 7h4"/><path d="M3 19h18"/></svg>
+            </div>
+            <div class="stat-kicker">Indecision</div>
+            <div class="stat-pill">25-30%</div>
+            <div class="stat-caption">Drop-offs → indecision</div>
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <div class="cs-card red">
+            <h3 class="cs-card-title">Key Unmet Needs</h3>
+            <ul class="cs-list">
+              <li>Effortless lunch planning without repeated searching</li>
+              <li>Reliable, on-time delivery users can trust</li>
+              <li>Habit-based routine that reduces lunch-hour friction</li>
+              <li>Ability to pre-plan lunches for multiple days</li>
+              <li>Easy skip or edit options when plans change</li>
+              <li>Consistent food quality from trusted restaurants</li>
+              <li>Clear pricing and predictable costs</li>
+            </ul>
+          </div>
+
+          <div class="cs-card" style="flex: 1;">
+            <h3 class="cs-card-title">Strategic Opportunity for Zomato</h3>
+            <div class="cs-card-subhead">Business Impact</div>
+            <ul class="cs-list">
+              <li>Higher lunch order frequency – turns lunch into a daily habit</li>
+              <li>Better Gold/Plus retention – subscriptions become more valuable</li>
+              <li>Predictable restaurant demand – easier order planning</li>
+            </ul>
+            <div class="cs-card-subhead">User Impact</div>
+            <ul class="cs-list">
+              <li>Less decision fatigue – no daily lunch decisions</li>
+              <li>More reliable meals – consistent quality and timing</li>
+              <li>Builds lunch habits – planned, routine experience</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: PRIMARY RESEARCH -->
+    <section class="cs-slide" id="slide-3">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">03 / 10</span>
+          <h2 class="slide-pill-title">Primary Research</h2>
+        </div>
+      </div>
+
+      <div class="goal-banner">
+        <strong>Goal:</strong> Conducted 7 user interviews and a survey with 35 respondents to better understand weekday lunch challenges, validate decision fatigue around daily meal choices, and assess interest in a recurring lunch feature that could simplify the routine.
+      </div>
+
+      <div class="grid-primary">
+        <div class="col-stack">
+          <div class="cs-card">
+            <h3 class="cs-card-title">Research Overview</h3>
+            <ul class="cs-list">
+              <li><strong>Method:</strong> Mixed primary research (survey + interviews)</li>
+              <li><strong>Survey:</strong> 40+ weekday lunch buyers</li>
+              <li><strong>Interviews:</strong> 7 office professionals across hybrid, remote, and full-time work setups</li>
+              <li><strong>Goal:</strong> Validate lunch decision fatigue and explore interest in a recurring “Lunch Composer” feature.</li>
+            </ul>
+          </div>
+
+          <div class="cs-card" style="flex: 1;">
+            <h3 class="cs-card-title">Interview Insights</h3>
+            <ul class="cs-list">
+              <li>Lunch decisions are often last-minute, usually when users are already hungry.</li>
+              <li>Too many options lead to long scrolling and mental fatigue.</li>
+              <li>Some users skip lunch or repeat old orders to avoid deciding.</li>
+              <li>On-time delivery and consistent quality matter more than variety.</li>
+              <li>Most users are open to a weekly lunch plan if they can skip or edit anytime.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <div class="kpi-red-card">
+            <div class="kpi-num">35</div>
+            <div class="kpi-lbl">Respondents</div>
+          </div>
+          <div class="kpi-red-card">
+            <div class="kpi-num">07</div>
+            <div class="kpi-lbl">User Interviews</div>
+          </div>
+        </div>
+
+        <div class="cs-card dark">
+          <h3 class="cs-card-title">Survey Insights</h3>
+          <p>The survey gathered 30+ responses from office and hybrid professionals (ages 21–35) who regularly order weekday lunches.</p>
+          <ul class="cs-list">
+            <li>Most users order lunch 2–3 times per week, typically spending ₹150–₹350 per meal.</li>
+            <li>70% feel overwhelmed by too many options, making it harder to decide.</li>
+            <li>80% spend 5–10 minutes choosing what to order.</li>
+            <li>Two-thirds feel tired of deciding lunch daily, and only one-third feel fully satisfied with their choices.</li>
+            <li>75% said they would likely use a “set weekday lunch” feature.</li>
+          </ul>
+          <p style="margin-top: auto;">Key priorities included on-time delivery, consistent food quality, flexible skip/edit options, and transparent pricing, indicating a strong need for a fast, predictable, and low-effort weekday lunch experience.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: COMPETITOR ANALYSIS -->
+    <section class="cs-slide" id="slide-4">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">04 / 10</span>
+          <h2 class="slide-pill-title">Competitor Analysis</h2>
+        </div>
+      </div>
+
+      <div class="goal-banner">
+        <strong>Goal:</strong> Analyze how leading food delivery apps handle weekday lunch experiences to identify gaps and uncover opportunities for Zomato to create a more efficient and routine-based lunch solution.
+      </div>
+
+      <div class="grid-comp">
+        <div class="cs-table-wrap">
+          <table class="cs-table">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Lunch Specific Features</th>
+                <th>Personalisation &amp; Predictablity</th>
+                <th>Reliability Signals</th>
+                <th>Recurring Order/ Schedule Option</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="platform-cell"><span class="plat-badge plat-zomato">zomato</span>Zomato</div></td>
+                <td>Generic feed with search and city-based offers.</td>
+                <td>History-based recommendations but not time-specific</td>
+                <td>Delivery time visible but no "guarantee" tag for lunch hours</td>
+                <td>None</td>
+              </tr>
+              <tr>
+                <td><div class="platform-cell"><span class="plat-badge plat-swiggy">S</span>Swiggy</div></td>
+                <td>“Lunch Deals” carousel and “Swiggy Minis” for combos</td>
+                <td>Personalized recommendations based on order history</td>
+                <td>“On-Time” delivery badge; prep-time hints</td>
+                <td>None</td>
+              </tr>
+              <tr>
+                <td><div class="platform-cell"><span class="plat-badge plat-eatfresh">Eat<br/>Sure</span>EatFresh</div></td>
+                <td>“Lunch Combos” curated from partner brands</td>
+                <td>Brand-based reliability — consistent packaging &amp; taste</td>
+                <td>“Sure Points” reliability badge system</td>
+                <td>Limited; Subscription based pre-set meals available</td>
+              </tr>
+              <tr>
+                <td><div class="platform-cell"><span class="plat-badge plat-dominoes">••</span>Dominoes</div></td>
+                <td>Pre-fixed combos for lunch at discounted prices</td>
+                <td>No Personalization</td>
+                <td>Reliable 30-min delivery promise</td>
+                <td>None</td>
+              </tr>
+              <tr>
+                <td><div class="platform-cell"><span class="plat-badge plat-freshmenu">Fresh<br/>Menu</span>FreshMenu</div></td>
+                <td>Dedicated “Lunch Menu” with daily chef specials</td>
+                <td>High personalization and freshness indicators</td>
+                <td>Live Order Tracking</td>
+                <td>Subscription option is not widely adopted</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="gaps-panel">
+          <div class="gaps-title">Key Gaps identifed</div>
+          <div class="gaps-list">
+            <div class="gap-item">No Routine Setup</div>
+            <div class="gap-item">No Scheduling</div>
+            <div class="gap-item">Rigid Options</div>
+            <div class="gap-item">No Variety</div>
+            <div class="gap-item">Pricey, Limited Reach</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SLIDE 05: USER PERSONA -->
+    <section class="cs-slide" id="slide-5">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">05 / 10</span>
+          <h2 class="slide-pill-title">User Persona</h2>
+        </div>
+      </div>
+
+      <div class="persona-stage">
+        <div class="persona-callouts">
+          <div class="callout-pill">Feels hungry around noon between meetings</div>
+          <div class="callout-pill">Works in a fast-paced office with limited lunch time</div>
+        </div>
+
+        <div class="persona-card">
+          <img class="persona-photo" src="assets/persona-sneha.jpg" alt="Sneha Sharma, 28 years old Software Engineer" />
+          <div class="persona-info">
+            <div class="persona-name-row">
+              <span class="persona-name">Sneha Sharma</span>
+              <span class="persona-chip">28 years old</span>
+            </div>
+            <div class="persona-role">Software Engineer</div>
+          </div>
+        </div>
+
+        <div class="persona-callouts">
+          <div class="callout-pill">Scrolls Zomato for 5–10 minutes deciding what to order</div>
+          <div class="callout-pill">Often repeats old orders to save time</div>
+        </div>
+      </div>
+
+      <div class="flow-strip-dark">
+        <div class="cs-card-title">User Flow</div>
+        <p style="font-size: 13.5px; color: rgba(255,255,255,0.9);">Open App → Quick Setup → Smart Suggestions → Confirm Plan → Pay &amp; Schedule → Receive Lunch → Repeat Weekly</p>
+        <a class="flow-strip-link" href="flow.html?v=9">View Full User Flow Chart</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: USER JOURNEY MAP & EMPATHY MAP -->
+    <section class="cs-slide" id="slide-6">
+      <div class="grid-journey">
+        <div>
+          <div class="slide-head" style="margin-bottom: 18px;">
+            <div class="slide-head-left">
+              <span class="slide-num">06 / 10</span>
+              <h2 class="slide-pill-title">User Journey Map</h2>
+            </div>
+          </div>
+
+          <div class="cs-table-wrap">
+            <table class="cs-table" style="min-width: 620px;">
+              <thead>
+                <tr>
+                  <th>Stage</th>
+                  <th>User Action</th>
+                  <th>Pain Points</th>
+                  <th>Feels/Thinks</th>
+                  <th>Opportunity</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Realises its lunchtime</strong></td>
+                  <td>Opens Zomato</td>
+                  <td>“What should i eat today?”</td>
+                  <td>No plan, low energy</td>
+                  <td>Pre-set or reminder for weekday lunch</td>
+                </tr>
+                <tr>
+                  <td><strong>Browses Options</strong></td>
+                  <td>Scrolls for 5-10 minutes</td>
+                  <td>“Too many choices”</td>
+                  <td>Decision fatigue</td>
+                  <td>Show smart weekday picks</td>
+                </tr>
+                <tr>
+                  <td><strong>Places Order</strong></td>
+                  <td>Chooses and pays</td>
+                  <td>“Hope it comes on time!”</td>
+                  <td>Slow checkout, unclear offers</td>
+                  <td>One-tap recurring order</td>
+                </tr>
+                <tr>
+                  <td><strong>Wait for Food</strong></td>
+                  <td>Tracks order</td>
+                  <td>“Will it be late again?”</td>
+                  <td>Delivery anxiety</td>
+                  <td>Add reliability/ on-time signals</td>
+                </tr>
+                <tr>
+                  <td><strong>Eats Lunch</strong></td>
+                  <td>Eats quickly</td>
+                  <td>“Its okay, same as before”</td>
+                  <td>Repetitive and low satisfaction</td>
+                  <td>Meal rotation or auto-suggestions</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="journey-bottom-grid">
+            <div class="cs-card red">
+              <div class="cs-card-title">Goals:</div>
+              <ul class="cs-list">
+                <li>Find lunch quickly without overthinking every day.</li>
+                <li>Get on-time delivery and consistent food quality.</li>
+                <li>Maintain a balance between taste, health, and budget.</li>
+              </ul>
+            </div>
+            <div class="cs-card red">
+              <div class="cs-card-title">Behaviors:</div>
+              <ul class="cs-list">
+                <li>Orders 2–3 times a week using Zomato.</li>
+                <li>Scrolls until the last minute before ordering.</li>
+                <li>Avoids exploring new options on busy days.</li>
+              </ul>
+            </div>
+            <div class="cs-card red">
+              <div class="cs-card-title">Pain Points:</div>
+              <ul class="cs-list">
+                <li>Too many choices → wastes time deciding.</li>
+                <li>Food quality varies → can’t trust every restaurant.</li>
+                <li>Offers change daily → creates confusion.</li>
+              </ul>
+            </div>
+            <div class="cs-card red">
+              <div class="cs-card-title">Needs:</div>
+              <ul class="cs-list">
+                <li>A pre-planned lunch system that based on preferences.</li>
+                <li>Option to edit, skip, or repeat meals easily.</li>
+                <li>Assurance of reliable delivery and taste consistency.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div style="margin-bottom: 18px;">
+            <h2 class="slide-pill-title">Empathy Map</h2>
+          </div>
+          <div class="cs-card dark" style="gap: 14px;">
+            <div>
+              <div class="cs-card-title">Says:</div>
+              <ul class="cs-list">
+                <li>“I waste time deciding lunch every day.”</li>
+                <li>“If it’s quick and consistent, I’ll order regularly.”</li>
+              </ul>
+            </div>
+            <div>
+              <div class="cs-card-title">Thinks:</div>
+              <ul class="cs-list">
+                <li>“There are too many options — it’s tiring.”</li>
+                <li>“I wish I could plan my lunches once for the week.”</li>
+              </ul>
+            </div>
+            <div>
+              <div class="cs-card-title">Feels:</div>
+              <ul class="cs-list">
+                <li>Frustrated by late deliveries and poor consistency.</li>
+                <li>Relieved when food is on time and reliable.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="cs-card-title">Does:</div>
+              <ul class="cs-list">
+                <li>Scrolls Zomato for 5–10 minutes before ordering.</li>
+                <li>Often reorders the same meal or skips lunch.</li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: TRUE PROBLEM STATEMENT -->
+    <section class="cs-slide" id="slide-7">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">07 / 10</span>
+          <h2 class="slide-pill-title">TRUE PROBLEM STATEMENT</h2>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <div class="col-stack">
+          <div class="cs-card">
+            <h3 class="cs-card-title">True Problem</h3>
+            <p>Office-goers face lunch decision fatigue due to too many options and inconsistent delivery.</p>
+            <p>They often repeat the same meals or skip lunch, leading to low satisfaction.</p>
+          </div>
+
+          <div class="cs-card red">
+            <h3 class="cs-card-title">Who Faces It</h3>
+            <ul class="cs-list">
+              <li>Young professionals (21–35)</li>
+              <li>Metro city &amp; hybrid workers</li>
+              <li>Lunch budget: ₹150–₹350</li>
+              <li>Order lunch 2–3× a week, inconsistently</li>
+            </ul>
+          </div>
+
+          <div class="cs-card" style="flex: 1;">
+            <h3 class="cs-card-title">Value if Solved</h3>
+            <div class="cs-card-subhead">For Users</div>
+            <ul class="cs-list">
+              <li>Save time: No daily decision-making</li>
+              <li>Reduce effort: Pre-planned lunches</li>
+              <li>Reliable meals: Consistent quality and delivery</li>
+            </ul>
+            <div class="cs-card-subhead">For Zomato:</div>
+            <ul class="cs-list">
+              <li>Higher weekday orders: More frequent lunch purchases</li>
+              <li>Better retention: Users rely on Zomato daily</li>
+              <li>More Plus conversions: Subscriptions become more valuable</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <div class="cs-card red">
+            <h3 class="cs-card-title">User Pain Points — Weekday Lunch</h3>
+            <ul class="cs-list">
+              <li><strong>Decision Fatigue:</strong> Too many options cause confusion and delays</li>
+              <li><strong>Time Pressure:</strong> 5–10 min spent deciding, often rushing or skipping lunch</li>
+              <li><strong>Unreliable Experience:</strong> Late delivery and inconsistent food quality</li>
+              <li><strong>Offer Confusion:</strong> Unclear discounts and changing prices</li>
+              <li><strong>No Habit Formation:</strong> Daily process is repetitive with no easy planning or automation</li>
+            </ul>
+          </div>
+
+          <div class="cs-card dark" style="flex: 1;">
+            <h3 class="cs-card-title">Proposed Solutions — Weekday Lunch Composer</h3>
+            <ul class="cs-list">
+              <li><strong>Fast &amp; Predictable Setup:</strong> Plan lunches in under 90 seconds with saved preferences</li>
+              <li><strong>Smart Meal Rotation:</strong> AI suggests varied meals based on taste, budget, and order history</li>
+              <li><strong>Scheduled &amp; Reliable Delivery:</strong> Fixed lunch slots with on-time delivery assurance</li>
+              <li><strong>Skip / Edit Anytime:</strong> Flexibility to skip, swap, or pause meals</li>
+              <li><strong>Habit Loop Design:</strong> Reminders, streaks, and mini rewards to build consistent lunch habits</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 08: PRODUCT IDEATION -->
+    <section class="cs-slide" id="slide-8">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">08 / 10</span>
+          <h2 class="slide-pill-title">PRODUCT IDEATION</h2>
+        </div>
+      </div>
+
+      <div class="goal-banner">
+        This solution is designed to simplify weekday lunches by letting users set up their lunch plan quickly, enjoy personalized meal recommendations based on their taste and budget, and receive reliable, on-time delivery. It removes daily decision fatigue and helps build a consistent lunch routine.
+      </div>
+
+      <div class="grid-2col">
+        <div class="col-stack">
+          <div class="cs-card">
+            <h3 class="cs-card-title">Smart Lunch Composer</h3>
+            <p>Automatically schedules your weekday lunches in under 90 seconds, respecting your time, budget, and dietary preferences.</p>
+            <div class="meta-line"><strong>Solves:</strong> Decision fatigue, lunch-time stress</div>
+            <div class="meta-line"><strong>Hook:</strong> “Plan once, enjoy all week.”</div>
+          </div>
+
+          <div class="cs-card">
+            <h3 class="cs-card-title">Tap Quick Order</h3>
+            <p>Reorder your last or favorite meal instantly with live ETA updates.</p>
+            <div class="meta-line"><strong>Solves:</strong> Speed and convenience</div>
+            <div class="meta-line"><strong>Visual cue:</strong> ⚡ lightning or ⏰ clock icon</div>
+          </div>
+
+          <div class="cs-card">
+            <h3 class="cs-card-title">LunchPass Subscription</h3>
+            <p>Get priority slots, guaranteed delivery, and daily savings with a recurring plan.</p>
+            <div class="meta-line"><strong>Solves:</strong> Value and predictability</div>
+            <div class="meta-line"><strong>Benefit:</strong> Boosts user retention and loyalty</div>
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <div class="cs-card">
+            <h3 class="cs-card-title">Dietary Preferences</h3>
+            <p>Filter and choose meals like Veg Only, High Protein, or Light &amp; Fresh.</p>
+            <div class="meta-line"><strong>Solves:</strong> Personalization and meal control</div>
+            <div class="meta-line"><strong>Visual cue:</strong> Toggle chips with food category icons</div>
+          </div>
+
+          <div class="cs-card">
+            <h3 class="cs-card-title">On-Time Reliability Indicator</h3>
+            <p>Shows delivery reliability as a percentage for predictable lunch timing.</p>
+            <div class="meta-line"><strong>Solves:</strong> Trust and punctuality</div>
+            <div class="meta-line"><strong>Visual cue:</strong> Shield or clock icon with % badge</div>
+          </div>
+
+          <div class="cs-card red" style="flex: 1;">
+            <h3 class="cs-card-title">Why This Works</h3>
+            <p>These features make weekday lunches effortless by letting users plan quickly (day, time, budget, dietary preferences), track deliveries reliably, and manage recurring meals via LunchPass — creating a faster, easier, and predictable lunch experience.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: USABILITY TESTING -->
+    <section class="cs-slide" id="slide-9">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">09 / 10</span>
+          <h2 class="slide-pill-title">USABILITY TESTING</h2>
+        </div>
+      </div>
+
+      <div class="goal-banner">
+        <strong>Objective:</strong> The usability test aimed to see how easily users could set a weekday lunch plan with QuickLunch in under 90 seconds. It focused on navigation clarity, speed of decision-making, and overall satisfaction with the process.
+      </div>
+
+      <div class="grid-2col">
+        <div class="col-stack">
+          <div class="cs-card">
+            <h3 class="cs-card-title">Methodology</h3>
+            <p>Conducted a moderated usability test with 6 participants representing weekday lunch users. Participants completed key tasks simulating real workday lunch orders.</p>
+          </div>
+
+          <div class="cs-card">
+            <h3 class="cs-card-title">Details</h3>
+            <ul class="cs-list">
+              <li>Participants: 6 users (22–34 yrs; office &amp; remote professionals)</li>
+              <li>Environment: Mobile prototype tested during lunch hours</li>
+              <li>Duration: 10–12 minutes per session</li>
+              <li>Metrics: Task completion time, errors, and satisfaction score</li>
+            </ul>
+          </div>
+
+          <div class="cs-card" style="flex: 1;">
+            <h3 class="cs-card-title">Tasks Given</h3>
+            <ul class="cs-list">
+              <li>Find and open QuickLunch from the navigation bar</li>
+              <li>Set a recurring weekday lunch plan (Mon–Fri)</li>
+              <li>Edit one day’s meal and confirm</li>
+              <li>Reorder last week’s plan instantly</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <div class="cs-card dark">
+            <h3 class="cs-card-title">User Feedback Highlights</h3>
+            <ul class="cs-list">
+              <li>“Feels faster than opening Zomato and deciding daily.”</li>
+              <li>“‘Lunch Locked’ message gives confidence it’s confirmed.”</li>
+              <li>“Missed the save confirmation once; a tick or toast message would help.”</li>
+              <li>“Preset combos encourage subscribing — remembers my taste.”</li>
+            </ul>
+          </div>
+
+          <div class="cs-card red" style="flex: 1;">
+            <h3 class="cs-card-title">Next Iterations</h3>
+            <div class="cs-card-subhead">1. Feedback &amp; Clarity</div>
+            <ul class="cs-list">
+              <li>Add “Plan Saved!” animation / haptic tick</li>
+              <li>Highlight Save button more clearly</li>
+            </ul>
+            <div class="cs-card-subhead">2. Usability &amp; Control</div>
+            <ul class="cs-list">
+              <li>Add weekly summary bar for quick swaps</li>
+              <li>Introduce Skip / Reschedule option</li>
+            </ul>
+            <div class="cs-card-subhead">3. Visual &amp; Accessibility</div>
+            <ul class="cs-list">
+              <li>Improve color contrast for selections</li>
+              <li>Optimize card spacing for faster taps</li>
+              <li>Add dark mode support</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: WORKING PROTOTYPE -->
+    <section class="cs-slide" id="slide-10">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">10 / 10</span>
+          <h2 class="slide-pill-title">WORKING PROTOTYPE</h2>
+        </div>
+        <a class="proto-cta-dark" href="index.html?v=9">Prototype Link!</a>
+      </div>
+
+      <div class="goal-banner">
+        Created interactive screens letting users experience the full Lunch Composer journey — from quick weekly setup to real-time delivery tracking — simulating the actual product.
+      </div>
+
+      <div class="proto-strip">
+        <a class="mini-phone-link" href="index.html?screen=onboarding&v=9">
+          <div class="mini-bezel">
+            <div class="mini-screen red-bg">
+              <div style="font-weight: 800; font-style: italic; font-size: 16px; margin-top: 8px;">zomato</div>
+              <div style="background: #FFF7F2; color: #1C1C1C; border-radius: 10px; padding: 14px 8px; font-weight: 700;">Weekday Lunch Composer</div>
+              <div style="font-size: 11px; font-weight: 800;">Set once. Eat smart all week.</div>
+              <div class="mini-cta white">Start Composing →</div>
+            </div>
+          </div>
+          <span class="mini-cap">01. Onboarding</span>
+        </a>
+
+        <a class="mini-phone-link" href="index.html?screen=step3&v=9">
+          <div class="mini-bezel">
+            <div class="mini-screen" style="gap: 8px;">
+              <div style="font-weight: 800; text-align: center; font-size: 11px;">Quick Setup (3/4)</div>
+              <div style="height: 3px; background: #E23744; width: 75%; border-radius: 99px;"></div>
+              <div style="font-weight: 800; text-align: center; margin-top: 4px;">Dietary Preferences</div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px;">
+                <div class="mini-pill red">Veg Only ✓</div>
+                <div class="mini-pill">No Preference</div>
+                <div class="mini-pill">Light &amp; Fresh</div>
+                <div class="mini-pill red">High Protein ✓</div>
+              </div>
+              <div style="background: #F4F5F7; border-radius: 8px; padding: 8px; font-size: 8.5px; color: #52525B;">
+                <strong>Your Selection:</strong> Mon–Fri • 12:30 PM • Veg Only, High Protein
+              </div>
+              <div class="mini-cta">Continue →</div>
+            </div>
+          </div>
+          <span class="mini-cap">02. Setup Preferences</span>
+        </a>
+
+        <a class="mini-phone-link" href="index.html?screen=pay-lunchpass&v=9">
+          <div class="mini-bezel">
+            <div class="mini-screen" style="gap: 7px; background: #F4F5F7;">
+              <div style="font-weight: 800; text-align: center; font-size: 10.5px;">Choose Payment Method</div>
+              <div style="background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 8px; padding: 7px;">
+                <div style="font-weight: 700;">Pay-per-order</div>
+                <div style="font-weight: 800;">₹249 / meal</div>
+              </div>
+              <div style="background: linear-gradient(135deg, #FFECEE 0%, #FFF6DF 50%, #FDE49B 100%); border: 1.5px solid #E23744; border-radius: 8px; padding: 7px;">
+                <div style="font-weight: 800;">LunchPass Subscription</div>
+                <div style="display: flex; gap: 4px; align-items: center; margin-top: 3px;">
+                  <strong>₹211</strong>
+                  <span style="background: #24963F; color: #FFF; padding: 1px 5px; border-radius: 99px; font-size: 7.5px; font-weight: 800;">SAVE 15%</span>
+                </div>
+              </div>
+              <div style="background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 8px; padding: 7px; font-size: 8.5px;">
+                <div>5 lunches • -₹190</div>
+                <div style="font-weight: 800; color: #E23744; margin-top: 2px;">Total: ₹1,055</div>
+              </div>
+              <div class="mini-cta">Confirm &amp; Lock Plan</div>
+            </div>
+          </div>
+          <span class="mini-cap">03. LunchPass Checkout</span>
+        </a>
+
+        <a class="mini-phone-link" href="index.html?screen=home&v=9">
+          <div class="mini-bezel">
+            <div class="mini-screen" style="gap: 7px; background: #F4F5F7;">
+              <div style="font-weight: 800; color: #E23744; font-style: italic; font-size: 12px;">zomato</div>
+              <div style="background: #E23744; color: #FFF; border-radius: 9px; padding: 8px;">
+                <div style="font-size: 8px; opacity: 0.9;">Next Scheduled Lunch</div>
+                <div style="font-weight: 800; font-size: 12px;">Tue, 12:30 PM</div>
+              </div>
+              <div style="background: #FFFFFF; border-radius: 9px; overflow: hidden; border: 1px solid #E4E4E7;">
+                <img src="assets/protein-power-bowl.jpg" alt="Protein Power Bowl" style="width: 100%; height: 64px; object-fit: cover; display: block;" />
+                <div style="padding: 6px;">
+                  <div style="font-weight: 800; font-size: 9.5px;">Protein Power Bowl</div>
+                  <div style="font-size: 8px; color: #52525B;">450 kcal • 94% On-Time</div>
+                </div>
+              </div>
+              <div class="mini-cta">⚡ 1-Tap Order</div>
+            </div>
+          </div>
+          <span class="mini-cap">04. This Week's Lunches</span>
+        </a>
+
+        <a class="mini-phone-link" href="index.html?screen=tracking&v=9">
+          <div class="mini-bezel">
+            <div class="mini-screen" style="gap: 7px; background: #F4F5F7;">
+              <div style="font-weight: 800; text-align: center; font-size: 10.5px;">Order Tracking</div>
+              <div style="background: #E23744; color: #FFF; border-radius: 9px; padding: 8px;">
+                <div style="font-size: 8px;">Estimated Arrival</div>
+                <div style="font-weight: 800; font-size: 12px;">25–32 mins</div>
+                <div style="height: 4px; background: rgba(255,255,255,0.3); border-radius: 99px; margin-top: 5px;">
+                  <div style="height: 100%; width: 45%; background: #FFF; border-radius: 99px;"></div>
+                </div>
+              </div>
+              <div style="background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 9px; padding: 8px; font-size: 8.5px; display: flex; flex-direction: column; gap: 5px;">
+                <div><strong style="color: #24963F;">✓</strong> Order Received • 9:41 AM</div>
+                <div><strong style="color: #E23744;">●</strong> Being Prepared • Now</div>
+                <div style="color: #71717A;">○ Out for Delivery • 10:05 AM</div>
+                <div style="color: #71717A;">○ Delivered • 10:20 AM</div>
+              </div>
+              <div class="mini-cta" style="background: #FFFFFF; color: #18181B; border: 1px solid #D4D4D8;">← Back to Lunches</div>
+            </div>
+          </div>
+          <span class="mini-cap">05. Order Tracking</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="deck-pager" aria-label="Slide controls">
+    <button class="pager-btn" id="prevSlideBtn" type="button">← Prev</button>
+    <span class="pager-count" id="pagerCount">01 / 10</span>
+    <button class="pager-btn" id="nextSlideBtn" type="button">Next →</button>
+  </div>
+
+  <script type="module" src="dist/case-study.js?v=9"></script>
+</body>
+</html>
