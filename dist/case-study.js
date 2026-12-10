@@ -14,8 +14,63 @@ function initCaseStudy() {
     const pagerCount = getEl('pagerCount');
     const slides = Array.from(document.querySelectorAll('.cs-slide'));
     const railPills = Array.from(document.querySelectorAll('.cs-rail-pill'));
+    const sectionFrames = Array.from(document.querySelectorAll('.cs-embed-frame'));
     let isDeckMode = false;
     let activeIndex = 0;
+    function scaleEmbeds() {
+        document.querySelectorAll('.mini-embed-wrap').forEach((wrap) => {
+            const frame = wrap.querySelector('.mini-embed-frame');
+            if (!frame)
+                return;
+            const w = wrap.clientWidth;
+            if (w > 0) {
+                const scale = w / 390;
+                frame.style.transform = `scale(${scale})`;
+            }
+        });
+    }
+    function resizeSectionFrame(frame) {
+        try {
+            const doc = frame.contentDocument;
+            if (!doc || !doc.body)
+                return;
+            const target = doc.querySelector('.fl-workspace, .wf-canvas, .ds-layout') ??
+                doc.querySelector('main');
+            if (!target)
+                return;
+            const rect = target.getBoundingClientRect();
+            const targetHeight = Math.ceil(rect.bottom + 12);
+            const currentHeight = parseInt(frame.style.height || '0', 10);
+            if (targetHeight > 120 && Math.abs(targetHeight - currentHeight) > 2) {
+                frame.style.height = `${targetHeight}px`;
+            }
+        }
+        catch {
+            // Cross-origin fallback not needed on same origin
+        }
+    }
+    function resizeAllSectionFrames() {
+        sectionFrames.forEach(resizeSectionFrame);
+    }
+    sectionFrames.forEach((frame) => {
+        frame.addEventListener('load', () => {
+            window.requestAnimationFrame(() => resizeSectionFrame(frame));
+            try {
+                const doc = frame.contentDocument;
+                const target = doc?.querySelector('.fl-workspace, .wf-canvas, .ds-layout') ??
+                    doc?.querySelector('main');
+                if (target && typeof ResizeObserver !== 'undefined') {
+                    const ro = new ResizeObserver(() => {
+                        window.requestAnimationFrame(() => resizeSectionFrame(frame));
+                    });
+                    ro.observe(target);
+                }
+            }
+            catch {
+                // Ignore if unavailable
+            }
+        });
+    });
     function setActiveSlide(index, shouldScroll) {
         const clamped = (index + slides.length) % slides.length;
         activeIndex = clamped;
@@ -32,18 +87,9 @@ function initCaseStudy() {
         else if (isDeckMode) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-        window.requestAnimationFrame(scaleEmbeds);
-    }
-    function scaleEmbeds() {
-        document.querySelectorAll('.mini-embed-wrap').forEach((wrap) => {
-            const frame = wrap.querySelector('.mini-embed-frame');
-            if (!frame)
-                return;
-            const w = wrap.clientWidth;
-            if (w > 0) {
-                const scale = w / 390;
-                frame.style.transform = `scale(${scale})`;
-            }
+        window.requestAnimationFrame(() => {
+            scaleEmbeds();
+            resizeAllSectionFrames();
         });
     }
     function setMode(deck) {
@@ -52,7 +98,6 @@ function initCaseStudy() {
         scrollModeBtn.classList.toggle('active', !deck);
         deckModeBtn.classList.toggle('active', deck);
         setActiveSlide(activeIndex, false);
-        window.requestAnimationFrame(scaleEmbeds);
     }
     scrollModeBtn.addEventListener('click', () => setMode(false));
     deckModeBtn.addEventListener('click', () => setMode(true));
@@ -60,6 +105,14 @@ function initCaseStudy() {
     nextSlideBtn.addEventListener('click', () => setActiveSlide(activeIndex + 1, true));
     railPills.forEach((pill, idx) => {
         pill.addEventListener('click', () => setActiveSlide(idx, true));
+    });
+    document.querySelectorAll('[data-jump-slide]').forEach((el) => {
+        el.addEventListener('click', () => {
+            const idx = Number(el.dataset.jumpSlide ?? '0');
+            if (!Number.isNaN(idx)) {
+                setActiveSlide(idx, true);
+            }
+        });
     });
     window.addEventListener('keydown', (e) => {
         if (!isDeckMode)
@@ -73,7 +126,10 @@ function initCaseStudy() {
             setActiveSlide(activeIndex - 1, false);
         }
     });
-    window.addEventListener('resize', scaleEmbeds);
+    window.addEventListener('resize', () => {
+        scaleEmbeds();
+        resizeAllSectionFrames();
+    });
     setActiveSlide(0, false);
     scaleEmbeds();
 }

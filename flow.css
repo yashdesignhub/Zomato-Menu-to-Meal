@@ -411,6 +411,25 @@ body {
   color: #FFFFFF;
 }
 
+body.embed-mode {
+  background: #FFFFFF;
+  min-height: 0;
+  height: auto;
+}
+
+body.embed-mode .fl-toolbar {
+  display: none;
+}
+
+body.embed-mode .fl-workspace {
+  padding: 4px 2px 8px;
+  max-width: none;
+}
+
+body.embed-mode .fl-inspector {
+  position: static;
+}
+
 @media (max-width: 1040px) {
   .fl-workspace {
     grid-template-columns: 1fr;

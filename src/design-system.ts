@@ -9,6 +9,10 @@ function getEl<T extends HTMLElement>(id: string): T {
 }
 
 function initDesignSystem(): void {
+  if (new URLSearchParams(window.location.search).get('embed') === '1') {
+    document.body.classList.add('embed-mode');
+  }
+
   const toast = getEl<HTMLElement>('dsToast');
   let toastTimer: number | undefined;
 

@@ -187,6 +187,10 @@ function getEl<T extends HTMLElement>(id: string): T {
 }
 
 function initUserFlow(): void {
+  if (new URLSearchParams(window.location.search).get('embed') === '1') {
+    document.body.classList.add('embed-mode');
+  }
+
   const workspace = getEl<HTMLElement>('flowWorkspace');
   const toggleLayoutBtn = getEl<HTMLButtonElement>('toggleFlowLayoutBtn');
   const resetBtn = getEl<HTMLButtonElement>('resetFlowBtn');

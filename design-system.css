@@ -360,6 +360,28 @@
   transform: translateY(0);
 }
 
+body.embed-mode,
+body.embed-mode.ds-body {
+  background: #FFFFFF;
+  min-height: 0;
+  height: auto;
+}
+
+body.embed-mode .ds-toolbar,
+body.embed-mode .ds-sidebar {
+  display: none;
+}
+
+body.embed-mode .ds-layout {
+  grid-template-columns: 1fr;
+  padding: 0;
+  max-width: none;
+}
+
+body.embed-mode .ds-section {
+  box-shadow: none;
+}
+
 @media (max-width: 960px) {
   .ds-layout {
     grid-template-columns: 1fr;

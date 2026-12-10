@@ -1,4 +1,7 @@
 function initWireframesBoard() {
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+        document.body.classList.add('embed-mode');
+    }
     const grid = document.getElementById('wfGrid');
     const layoutToggleBtn = document.getElementById('layoutToggleBtn');
     const filterTabs = document.querySelectorAll('[data-filter]');

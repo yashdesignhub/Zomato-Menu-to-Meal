@@ -14,9 +14,65 @@ function initCaseStudy(): void {
   const pagerCount = getEl<HTMLElement>('pagerCount');
   const slides = Array.from(document.querySelectorAll<HTMLElement>('.cs-slide'));
   const railPills = Array.from(document.querySelectorAll<HTMLButtonElement>('.cs-rail-pill'));
+  const sectionFrames = Array.from(document.querySelectorAll<HTMLIFrameElement>('.cs-embed-frame'));
 
   let isDeckMode = false;
   let activeIndex = 0;
+
+  function scaleEmbeds(): void {
+    document.querySelectorAll<HTMLElement>('.mini-embed-wrap').forEach((wrap) => {
+      const frame = wrap.querySelector<HTMLIFrameElement>('.mini-embed-frame');
+      if (!frame) return;
+      const w = wrap.clientWidth;
+      if (w > 0) {
+        const scale = w / 390;
+        frame.style.transform = `scale(${scale})`;
+      }
+    });
+  }
+
+  function resizeSectionFrame(frame: HTMLIFrameElement): void {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.body) return;
+      const target =
+        doc.querySelector<HTMLElement>('.fl-workspace, .wf-canvas, .ds-layout') ??
+        doc.querySelector<HTMLElement>('main');
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const targetHeight = Math.ceil(rect.bottom + 12);
+      const currentHeight = parseInt(frame.style.height || '0', 10);
+      if (targetHeight > 120 && Math.abs(targetHeight - currentHeight) > 2) {
+        frame.style.height = `${targetHeight}px`;
+      }
+    } catch {
+      // Cross-origin fallback not needed on same origin
+    }
+  }
+
+  function resizeAllSectionFrames(): void {
+    sectionFrames.forEach(resizeSectionFrame);
+  }
+
+  sectionFrames.forEach((frame) => {
+    frame.addEventListener('load', () => {
+      window.requestAnimationFrame(() => resizeSectionFrame(frame));
+      try {
+        const doc = frame.contentDocument;
+        const target =
+          doc?.querySelector<HTMLElement>('.fl-workspace, .wf-canvas, .ds-layout') ??
+          doc?.querySelector<HTMLElement>('main');
+        if (target && typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(() => {
+            window.requestAnimationFrame(() => resizeSectionFrame(frame));
+          });
+          ro.observe(target);
+        }
+      } catch {
+        // Ignore if unavailable
+      }
+    });
+  });
 
   function setActiveSlide(index: number, shouldScroll: boolean): void {
     const clamped = (index + slides.length) % slides.length;
@@ -35,18 +91,9 @@ function initCaseStudy(): void {
     } else if (isDeckMode) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    window.requestAnimationFrame(scaleEmbeds);
-  }
-
-  function scaleEmbeds(): void {
-    document.querySelectorAll<HTMLElement>('.mini-embed-wrap').forEach((wrap) => {
-      const frame = wrap.querySelector<HTMLIFrameElement>('.mini-embed-frame');
-      if (!frame) return;
-      const w = wrap.clientWidth;
-      if (w > 0) {
-        const scale = w / 390;
-        frame.style.transform = `scale(${scale})`;
-      }
+    window.requestAnimationFrame(() => {
+      scaleEmbeds();
+      resizeAllSectionFrames();
     });
   }
 
@@ -56,7 +103,6 @@ function initCaseStudy(): void {
     scrollModeBtn.classList.toggle('active', !deck);
     deckModeBtn.classList.toggle('active', deck);
     setActiveSlide(activeIndex, false);
-    window.requestAnimationFrame(scaleEmbeds);
   }
 
   scrollModeBtn.addEventListener('click', () => setMode(false));
@@ -67,6 +113,15 @@ function initCaseStudy(): void {
 
   railPills.forEach((pill, idx) => {
     pill.addEventListener('click', () => setActiveSlide(idx, true));
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-jump-slide]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const idx = Number(el.dataset.jumpSlide ?? '0');
+      if (!Number.isNaN(idx)) {
+        setActiveSlide(idx, true);
+      }
+    });
   });
 
   window.addEventListener('keydown', (e: KeyboardEvent) => {
@@ -80,7 +135,11 @@ function initCaseStudy(): void {
     }
   });
 
-  window.addEventListener('resize', scaleEmbeds);
+  window.addEventListener('resize', () => {
+    scaleEmbeds();
+    resizeAllSectionFrames();
+  });
+
   setActiveSlide(0, false);
   scaleEmbeds();
 }

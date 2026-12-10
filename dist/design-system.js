@@ -6,6 +6,9 @@ function getEl(id) {
     return el;
 }
 function initDesignSystem() {
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+        document.body.classList.add('embed-mode');
+    }
     const toast = getEl('dsToast');
     let toastTimer;
     function showToast(message) {

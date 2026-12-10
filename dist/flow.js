@@ -167,6 +167,9 @@ function getEl(id) {
     return el;
 }
 function initUserFlow() {
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+        document.body.classList.add('embed-mode');
+    }
     const workspace = getEl('flowWorkspace');
     const toggleLayoutBtn = getEl('toggleFlowLayoutBtn');
     const resetBtn = getEl('resetFlowBtn');
