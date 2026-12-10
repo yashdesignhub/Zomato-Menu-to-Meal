@@ -469,10 +469,25 @@ function initLunchComposer(): void {
     showToast(`Order stage: ${TRACKING_META[next].badge}`);
   });
 
-  // Initialize
+  // Initialize (honor optional ?screen=<target> query parameter from User Flow)
+  const validTargets: readonly NavTarget[] = [
+    'onboarding',
+    'step1',
+    'step2',
+    'step3',
+    'step4',
+    'home',
+    'pay-per-order',
+    'pay-lunchpass',
+    'tracking',
+  ];
+  const requestedScreen = new URLSearchParams(window.location.search).get('screen') as NavTarget | null;
+  const initialScreen: NavTarget =
+    requestedScreen && validTargets.includes(requestedScreen) ? requestedScreen : 'onboarding';
+
   updateBindings();
   updateTrackingStage(1);
-  navigateTo('onboarding');
+  navigateTo(initialScreen);
 }
 
 initLunchComposer();

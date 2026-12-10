@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zomato Menu to Meal — User Flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="flow.css?v=7" />
+</head>
+<body>
+  <header class="fl-toolbar">
+    <div class="fl-title-group">
+      <span class="fl-badge">USER FLOW</span>
+      <div>
+        <h1 class="fl-heading">Zomato Menu to Meal — End-to-End User Flow</h1>
+        <p class="fl-sub">Click any step or use the walkthrough panel to trace onboarding, repeat orders, and satisfaction loops</p>
+      </div>
+    </div>
+    <div class="fl-actions">
+      <button class="fl-btn-ctrl" id="toggleFlowLayoutBtn">Chart Only</button>
+      <a class="fl-btn-link" href="wireframes.html?v=7">Lo-Fi Wireframes</a>
+      <a class="fl-btn-link" href="index.html?v=7">← Hi-Fi Prototype</a>
+    </div>
+  </header>
+
+  <main class="fl-workspace" id="flowWorkspace">
+    <!-- Left: Interactive Flowchart SVG -->
+    <section class="fl-canvas-card" aria-label="User flow diagram">
+      <div class="fl-legend">
+        <span class="fl-legend-item"><span class="lg-dot process"></span>Process / Screen</span>
+        <span class="fl-legend-item"><span class="lg-dot decision"></span>Decision Gate</span>
+        <span class="fl-legend-item"><span class="lg-dot yes"></span>Yes Branch</span>
+        <span class="fl-legend-item"><span class="lg-dot no"></span>No Branch</span>
+      </div>
+
+      <div class="flow-svg-wrap">
+        <svg class="flow-svg" viewBox="0 0 700 1740" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#6B7280" />
+            </marker>
+            <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#E23744" />
+            </marker>
+            <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16A34A" />
+            </marker>
+          </defs>
+
+          <!-- EDGES -->
+          <!-- Main vertical spine -->
+          <path d="M 240 100 L 240 137" stroke="#6B7280" stroke-width="1.8" marker-end="url(#arrow-gray)" />
+          <path d="M 240 216 L 240 253" stroke="#6B7280" stroke-width="1.8" marker-end="url(#arrow-gray)" />
+          <path d="M 240 336 L 240 373" stroke="#6B7280" stroke-width="1.8" marker-end="url(#arrow-gray)" />
+          <path d="M 240 456 L 240 491" stroke="#6B7280" stroke-width="1.8" marker-end="url(#arrow-gray)" />
+
+          <!-- Preferences Saved? -> Yes -> Confirm Order -->
+          <path d="M 240 594 L 240 643" stroke="#16A34A" stroke-width="2" marker-end="url(#arrow-green)" />
+          <rect x="224" y="608" width="32" height="16" rx="4" fill="#FFFFFF" />
+          <text x="240" y="620" class="flow-edge-label yes">Yes</text>
+
+          <!-- Preferences Saved? -> No -> Set Preferences -->
+          <path d="M 316 544 L 372 544 Q 380 544 380 536 L 380 202 Q 380 194 372 194 L 341 194" stroke="#E23744" stroke-width="2" marker-end="url(#arrow-red)" />
+          <rect x="364" y="392" width="30" height="18" rx="4" fill="#FFFFFF" />
+          <text x="379" y="405" class="flow-edge-label no">No</text>
+
+          <!-- Confirm Order -> Order Confirmation -> Daily Reminder -> Quick Reorder -> Repeat Order -> Satisfied -->
+          <path d="M 240 722 L 240 759" stroke="#6B7280" stroke-width="1.8" marker-end="url(#arrow-gray)" />
+          <path d="M 240 838 L 240 875" stroke="#6B7280" stroke-width="1.8" marker-end="url(#arrow-gray)" />
+          <path d="M 240 958 L 240 995" stroke="#6B7280" stroke-width="1.8" marker-end="url(#arrow-gray)" />
+          <path d="M 240 1074 L 240 1111" stroke="#6B7280" stroke-width="1.8" marker-end="url(#arrow-gray)" />
+          <path d="M 240 1190 L 240 1227" stroke="#6B7280" stroke-width="1.8" marker-end="url(#arrow-gray)" />
+
+          <!-- Repeat Order -> Order Confirmation loop -->
+          <path d="M 142 1152 L 104 1152 Q 96 1152 96 1144 L 96 808 Q 96 800 104 800 L 139 800" stroke="#6B7280" stroke-width="1.8" marker-end="url(#arrow-gray)" />
+
+          <!-- Satisfied with Order? -> No -> Provide Feedback -> System Response: Addressing Feedback -->
+          <path d="M 240 1330 L 240 1387" stroke="#E23744" stroke-width="2" marker-end="url(#arrow-red)" />
+          <rect x="225" y="1348" width="30" height="16" rx="4" fill="#FFFFFF" />
+          <text x="240" y="1360" class="flow-edge-label no">No</text>
+          <path d="M 240 1466 L 240 1503" stroke="#6B7280" stroke-width="1.8" marker-end="url(#arrow-gray)" />
+
+          <!-- System Response: Addressing Feedback -> Set Preferences -->
+          <path d="M 142 1546 L 62 1546 Q 54 1546 54 1538 L 54 186 Q 54 178 62 178 L 139 178" stroke="#6B7280" stroke-width="1.8" marker-end="url(#arrow-gray)" />
+
+          <!-- Satisfied with Order? -> Yes -> Order Frequency Doubled -> Habit Formation -> Exclusive Offers -->
+          <path d="M 316 1280 L 510 1280 Q 518 1280 518 1288 L 518 1387" stroke="#16A34A" stroke-width="2" marker-end="url(#arrow-green)" />
+          <rect x="396" y="1271" width="34" height="18" rx="4" fill="#FFFFFF" />
+          <text x="413" y="1284" class="flow-edge-label yes">Yes</text>
+
+          <path d="M 518 1466 L 518 1503" stroke="#6B7280" stroke-width="1.8" marker-end="url(#arrow-gray)" />
+          <path d="M 518 1586 L 518 1623" stroke="#6B7280" stroke-width="1.8" marker-end="url(#arrow-gray)" />
+
+          <!-- Engagement Trigger: Exclusive Offers -> Set Preferences -->
+          <path d="M 616 1666 L 648 1666 Q 656 1666 656 1658 L 656 172 Q 656 164 648 164 L 341 164" stroke="#6B7280" stroke-width="1.8" marker-end="url(#arrow-gray)" />
+
+          <!-- NODES -->
+          <g class="flow-node active" data-node="app-open">
+            <rect class="flow-node-shape" x="142" y="24" width="196" height="76" rx="8" />
+            <text class="flow-node-text" x="240" y="67">App Open</text>
+          </g>
+
+          <g class="flow-node" data-node="set-preferences">
+            <rect class="flow-node-shape" x="142" y="140" width="196" height="76" rx="8" />
+            <text class="flow-node-text" x="240" y="183">Set Preferences</text>
+          </g>
+
+          <g class="flow-node" data-node="select-cuisine">
+            <rect class="flow-node-shape" x="142" y="256" width="196" height="80" rx="8" />
+            <text class="flow-node-text" x="240" y="291">Select Cuisine &amp;</text>
+            <text class="flow-node-text" x="240" y="309">Dietary Preferences</text>
+          </g>
+
+          <g class="flow-node" data-node="choose-budget-time">
+            <rect class="flow-node-shape" x="142" y="376" width="196" height="80" rx="8" />
+            <text class="flow-node-text" x="240" y="411">Choose Budget &amp;</text>
+            <text class="flow-node-text" x="240" y="429">Delivery Time</text>
+          </g>
+
+          <g class="flow-node" data-node="preferences-saved">
+            <polygon class="flow-node-shape" points="240,494 316,544 240,594 164,544" />
+            <text class="flow-node-text" x="240" y="540">Preferences</text>
+            <text class="flow-node-text" x="240" y="557">Saved?</text>
+          </g>
+
+          <g class="flow-node" data-node="confirm-order">
+            <rect class="flow-node-shape" x="142" y="646" width="196" height="76" rx="8" />
+            <text class="flow-node-text" x="240" y="689">Confirm Order</text>
+          </g>
+
+          <g class="flow-node" data-node="order-confirmation">
+            <rect class="flow-node-shape" x="142" y="762" width="196" height="76" rx="8" />
+            <text class="flow-node-text" x="240" y="805">Order Confirmation</text>
+          </g>
+
+          <g class="flow-node trigger" data-node="daily-reminder">
+            <rect class="flow-node-shape" x="142" y="878" width="196" height="80" rx="8" />
+            <text class="flow-node-text" x="240" y="913">Engagement Trigger:</text>
+            <text class="flow-node-text" x="240" y="931">Daily Lunch Reminder</text>
+          </g>
+
+          <g class="flow-node" data-node="quick-reorder">
+            <rect class="flow-node-shape" x="142" y="998" width="196" height="76" rx="8" />
+            <text class="flow-node-text" x="240" y="1041">Quick Reorder Option</text>
+          </g>
+
+          <g class="flow-node" data-node="repeat-order">
+            <rect class="flow-node-shape" x="142" y="1114" width="196" height="76" rx="8" />
+            <text class="flow-node-text" x="240" y="1157">Repeat Order</text>
+          </g>
+
+          <g class="flow-node" data-node="satisfied">
+            <polygon class="flow-node-shape" points="240,1230 316,1280 240,1330 164,1280" />
+            <text class="flow-node-text" x="240" y="1276">Satisfied</text>
+            <text class="flow-node-text" x="240" y="1293">with Order?</text>
+          </g>
+
+          <g class="flow-node" data-node="provide-feedback">
+            <rect class="flow-node-shape" x="142" y="1390" width="196" height="76" rx="8" />
+            <text class="flow-node-text" x="240" y="1433">Provide Feedback</text>
+          </g>
+
+          <g class="flow-node" data-node="system-address-feedback">
+            <rect class="flow-node-shape" x="142" y="1506" width="196" height="80" rx="8" />
+            <text class="flow-node-text" x="240" y="1541">System Response:</text>
+            <text class="flow-node-text" x="240" y="1559">Addressing Feedback</text>
+          </g>
+
+          <g class="flow-node" data-node="frequency-doubled">
+            <rect class="flow-node-shape" x="420" y="1390" width="196" height="76" rx="8" />
+            <text class="flow-node-text" x="518" y="1424">Order Frequency</text>
+            <text class="flow-node-text" x="518" y="1442">Doubled</text>
+          </g>
+
+          <g class="flow-node" data-node="system-habit">
+            <rect class="flow-node-shape" x="420" y="1506" width="196" height="80" rx="8" />
+            <text class="flow-node-text" x="518" y="1534">System Response:</text>
+            <text class="flow-node-text" x="518" y="1552">Encouraging Habit</text>
+            <text class="flow-node-text" x="518" y="1570">Formation</text>
+          </g>
+
+          <g class="flow-node trigger" data-node="exclusive-offers">
+            <rect class="flow-node-shape" x="420" y="1626" width="196" height="80" rx="8" />
+            <text class="flow-node-text" x="518" y="1661">Engagement Trigger:</text>
+            <text class="flow-node-text" x="518" y="1679">Exclusive Offers</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Right: Interactive Walkthrough Inspector -->
+    <aside class="fl-inspector" aria-label="Interactive flow walkthrough">
+      <div class="ins-top">
+        <span class="ins-phase" id="insPhase">Entry</span>
+        <button class="ins-reset" id="resetFlowBtn" type="button">Reset to App Open</button>
+      </div>
+      <h2 class="ins-title" id="insTitle">App Open</h2>
+      <p class="ins-desc" id="insDesc"></p>
+      <a class="ins-proto-link" id="insProtoLink" href="index.html?screen=onboarding&v=7">Open Onboarding Screen →</a>
+
+      <div class="ins-next-wrap">
+        <span class="ins-next-label">Next Step in Flow</span>
+        <div class="ins-choices" id="insChoices"></div>
+      </div>
+
+      <div class="ins-trail">
+        <span class="ins-next-label">Visited Path</span>
+        <div class="trail-pills" id="insTrail"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="dist/flow.js?v=7"></script>
+</body>
+</html>

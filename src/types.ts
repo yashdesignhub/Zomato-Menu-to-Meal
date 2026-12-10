@@ -41,3 +41,40 @@ export interface LunchComposerState {
 }
 
 export type WireframeFilter = 'all' | 'setup' | 'core';
+
+export type FlowNodeId =
+  | 'app-open'
+  | 'set-preferences'
+  | 'select-cuisine'
+  | 'choose-budget-time'
+  | 'preferences-saved'
+  | 'confirm-order'
+  | 'order-confirmation'
+  | 'daily-reminder'
+  | 'quick-reorder'
+  | 'repeat-order'
+  | 'satisfied'
+  | 'provide-feedback'
+  | 'system-address-feedback'
+  | 'frequency-doubled'
+  | 'system-habit'
+  | 'exclusive-offers';
+
+export type FlowNodeKind = 'process' | 'decision' | 'trigger' | 'system';
+
+export interface FlowChoice {
+  readonly label: string;
+  readonly tone: 'neutral' | 'yes' | 'no' | 'loop';
+  readonly nextId: FlowNodeId;
+}
+
+export interface FlowNodeMeta {
+  readonly id: FlowNodeId;
+  readonly title: string;
+  readonly kind: FlowNodeKind;
+  readonly phase: string;
+  readonly description: string;
+  readonly prototypeTarget?: NavTarget;
+  readonly prototypeLabel?: string;
+  readonly nextChoices: readonly FlowChoice[];
+}

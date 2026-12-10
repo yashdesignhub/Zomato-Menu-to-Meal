@@ -418,10 +418,23 @@ function initLunchComposer() {
         updateTrackingStage(next);
         showToast(`Order stage: ${TRACKING_META[next].badge}`);
     });
-    // Initialize
+    // Initialize (honor optional ?screen=<target> query parameter from User Flow)
+    const validTargets = [
+        'onboarding',
+        'step1',
+        'step2',
+        'step3',
+        'step4',
+        'home',
+        'pay-per-order',
+        'pay-lunchpass',
+        'tracking',
+    ];
+    const requestedScreen = new URLSearchParams(window.location.search).get('screen');
+    const initialScreen = requestedScreen && validTargets.includes(requestedScreen) ? requestedScreen : 'onboarding';
     updateBindings();
     updateTrackingStage(1);
-    navigateTo('onboarding');
+    navigateTo(initialScreen);
 }
 initLunchComposer();
 export {};
