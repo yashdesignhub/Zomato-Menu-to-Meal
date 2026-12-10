@@ -1,6 +1,6 @@
 # Zomato Menu to Meal
 
-Interactive mobile web prototype and low-fidelity wireframes for the **Zomato Weekday Lunch Composer** flow (9 screens), built with strict **TypeScript**.
+Interactive mobile web prototype and low-fidelity wireframes for the **Zomato Weekday Menu-to-Meal** flow (9 screens), built with strict **TypeScript**.
 
 ## Screens Included
 

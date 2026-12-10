@@ -1,7 +1,7 @@
 {
   "name": "zomato-menu-to-meal",
   "version": "1.0.0",
-  "description": "Interactive mobile UI prototype and low-fidelity wireframes for Zomato Lunch Composer built with TypeScript.",
+  "description": "Interactive mobile UI prototype and low-fidelity wireframes for Zomato Menu-to-Meal built with TypeScript.",
   "type": "module",
   "scripts": {
     "build": "tsc",

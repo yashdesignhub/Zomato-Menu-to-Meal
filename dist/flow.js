@@ -4,7 +4,7 @@ const FLOW_NODES = {
         title: 'App Open',
         kind: 'process',
         phase: 'Entry',
-        description: 'User launches Zomato and enters the Weekday Lunch Composer onboarding or home experience.',
+        description: 'User launches Zomato and enters the Weekday Menu-to-Meal onboarding or home experience.',
         prototypeTarget: 'onboarding',
         prototypeLabel: 'Open Onboarding Screen',
         nextChoices: [{ label: 'Continue to Set Preferences', tone: 'neutral', nextId: 'set-preferences' }],
@@ -119,7 +119,7 @@ const FLOW_NODES = {
         title: 'Provide Feedback',
         kind: 'process',
         phase: 'Recovery Path',
-        description: 'Dissatisfied user shares meal, timing, or dietary feedback so Lunch Composer can refine future matches.',
+        description: 'Dissatisfied user shares meal, timing, or dietary feedback so Menu-to-Meal can refine future matches.',
         nextChoices: [{ label: 'Trigger System Response', tone: 'neutral', nextId: 'system-address-feedback' }],
     },
     'system-address-feedback': {
