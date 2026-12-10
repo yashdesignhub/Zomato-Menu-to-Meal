@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zomato Menu to Meal — Low-Fidelity Wireframes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="wireframes.css" />
+</head>
+<body>
+  <header class="wf-toolbar">
+    <div class="wf-title-block">
+      <span class="wf-badge">LO-FI WIREFRAMES</span>
+      <div>
+        <h1 class="wf-heading">Zomato Lunch Composer — All 9 Screens</h1>
+        <p class="wf-sub">Structural layout, hierarchy, states &amp; navigation flow before visual styling</p>
+      </div>
+    </div>
+    <div class="wf-controls">
+      <button class="wf-tab active" data-filter="all">All 9 Screens</button>
+      <button class="wf-tab" data-filter="setup">Onboarding &amp; Setup (1–5)</button>
+      <button class="wf-tab" data-filter="core">Home, Checkout &amp; Tracking (6–9)</button>
+      <button class="wf-tab" id="layoutToggleBtn">Horizontal Flow Strip</button>
+      <a class="wf-link-hifi" href="index.html?v=4">← Open Hi-Fi Prototype</a>
+    </div>
+  </header>
+
+  <main class="wf-canvas">
+    <section class="wf-grid" id="wfGrid">
+
+      <!-- 01. SPLASH & ONBOARDING -->
+      <article class="wf-artboard" data-group="setup">
+        <div class="wf-artboard-meta">
+          <span class="wf-screen-id">01 / SPLASH &amp; ONBOARDING</span>
+          <span class="wf-screen-flow">→ 02 Setup</span>
+        </div>
+        <div class="wf-phone">
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-dots"><span class="wf-dot-sq"></span><span class="wf-dot-sq"></span></div>
+          </div>
+          <div class="wf-body" style="justify-content: space-between;">
+            <div class="wf-center" style="margin-top: 6px;">
+              <div class="wf-title">[ Brand Logo ]</div>
+              <span class="wf-tag" style="margin-top: 4px;">Weekday Lunch Composer</span>
+            </div>
+
+            <div class="wf-img-box" style="height: 170px;">
+              <span class="wf-img-label">[ Hero Illustration ]</span>
+            </div>
+
+            <div class="wf-center" style="display: flex; flex-direction: column; gap: 6px;">
+              <div class="wf-title">Set once. Eat smart all week.</div>
+              <p class="wf-subtitle">2-line value prop explaining automated weekday lunch delivery.</p>
+              <div class="wf-chips-row">
+                <span class="wf-tag">Scheduled Slots</span>
+                <span class="wf-tag">Curated Nutrition</span>
+                <span class="wf-tag">Save 15%</span>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 7px;">
+              <div class="wf-btn">Start Composing →</div>
+              <div class="wf-link">Already have a plan? View This Week</div>
+              <div class="wf-subtitle wf-center">Social proof: 50,000+ professionals</div>
+            </div>
+          </div>
+        </div>
+        <p class="wf-caption">Entry point: frames value props cleanly and gives returning users a shortcut to Home (06).</p>
+      </article>
+
+      <!-- 02. QUICK SETUP 1/4: WEEKDAYS -->
+      <article class="wf-artboard" data-group="setup">
+        <div class="wf-artboard-meta">
+          <span class="wf-screen-id">02 / SETUP 1 OF 4: WEEKDAYS</span>
+          <span class="wf-screen-flow">01 ↔ 03</span>
+        </div>
+        <div class="wf-phone">
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-dots"><span class="wf-dot-sq"></span><span class="wf-dot-sq"></span></div>
+          </div>
+          <div class="wf-body">
+            <div class="wf-header">
+              <span class="wf-icon-box">←</span>
+              <div class="wf-center">
+                <div style="font-size: 12px; font-weight: 800;">Quick Setup</div>
+                <div style="font-size: 10px; color: var(--wf-ink-muted);">Step 1 of 4</div>
+              </div>
+              <span class="wf-icon-box">✕</span>
+            </div>
+            <div class="wf-progress">
+              <span class="wf-seg on"></span><span class="wf-seg"></span><span class="wf-seg"></span><span class="wf-seg"></span>
+            </div>
+
+            <div class="wf-icon-circle">[Cal]</div>
+            <div class="wf-center">
+              <div class="wf-title">Select Weekdays</div>
+              <p class="wf-subtitle">Choose which days you want lunch delivered.</p>
+            </div>
+
+            <div class="wf-chips-row">
+              <span class="wf-tag solid">All Weekdays (5)</span>
+              <span class="wf-tag">Mon / Wed / Fri</span>
+            </div>
+
+            <div class="wf-days-row">
+              <span class="wf-day active">Mon</span>
+              <span class="wf-day active">Tue</span>
+              <span class="wf-day active">Wed</span>
+              <span class="wf-day active">Thu</span>
+              <span class="wf-day active">Fri</span>
+            </div>
+
+            <div class="wf-box" style="margin-top: auto;">
+              <div class="wf-box-head"><span>Your Selection</span><span>5 days/wk</span></div>
+              <div class="wf-kv"><span>Days</span><strong>Mon, Tue, Wed, Thu, Fri</strong></div>
+              <div class="wf-kv"><span>Time</span><span>Not selected yet</span></div>
+              <div class="wf-kv"><span>Dietary</span><span>Not selected yet</span></div>
+              <div class="wf-kv"><span>Budget</span><span>Not selected yet</span></div>
+            </div>
+          </div>
+          <div class="wf-footer">
+            <div class="wf-btn">Continue →</div>
+          </div>
+        </div>
+        <p class="wf-caption">Clear binary toggle states for Mon–Fri, neutral unselected placeholders, and contextual Continue CTA.</p>
+      </article>
+
+      <!-- 03. QUICK SETUP 2/4: DELIVERY TIME -->
+      <article class="wf-artboard" data-group="setup">
+        <div class="wf-artboard-meta">
+          <span class="wf-screen-id">03 / SETUP 2 OF 4: TIME SLOT</span>
+          <span class="wf-screen-flow">02 ↔ 04</span>
+        </div>
+        <div class="wf-phone">
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-dots"><span class="wf-dot-sq"></span><span class="wf-dot-sq"></span></div>
+          </div>
+          <div class="wf-body">
+            <div class="wf-header">
+              <span class="wf-icon-box">←</span>
+              <div class="wf-center">
+                <div style="font-size: 12px; font-weight: 800;">Quick Setup</div>
+                <div style="font-size: 10px; color: var(--wf-ink-muted);">Step 2 of 4</div>
+              </div>
+              <span class="wf-icon-box">✕</span>
+            </div>
+            <div class="wf-progress">
+              <span class="wf-seg on"></span><span class="wf-seg on"></span><span class="wf-seg"></span><span class="wf-seg"></span>
+            </div>
+
+            <div class="wf-icon-circle">[Clk]</div>
+            <div class="wf-center">
+              <div class="wf-title">Delivery Time</div>
+              <p class="wf-subtitle">When should we deliver your lunch?</p>
+            </div>
+
+            <div class="wf-stack">
+              <div class="wf-radio-row">
+                <div>12:00 – 12:45 PM <span class="wf-tag">94% On-Time</span></div>
+                <span class="wf-radio-dot"></span>
+              </div>
+              <div class="wf-radio-row active">
+                <div>12:30 – 1:15 PM <span class="wf-tag solid">Most Popular</span></div>
+                <span class="wf-radio-dot"></span>
+              </div>
+              <div class="wf-radio-row">
+                <div>1:00 – 1:45 PM</div>
+                <span class="wf-radio-dot"></span>
+              </div>
+            </div>
+
+            <div class="wf-box" style="margin-top: auto;">
+              <div class="wf-box-head"><span>Your Selection</span></div>
+              <div class="wf-kv"><span>Days</span><strong>Mon – Fri</strong></div>
+              <div class="wf-kv"><span>Time</span><strong>12:30 – 1:15 PM</strong></div>
+              <div class="wf-kv"><span>Dietary</span><span>Not selected yet</span></div>
+              <div class="wf-kv"><span>Budget</span><span>Not selected yet</span></div>
+            </div>
+          </div>
+          <div class="wf-footer">
+            <div class="wf-btn">Continue →</div>
+          </div>
+        </div>
+        <p class="wf-caption">Single-select radio group with explicit PM formatting and reliability/popularity indicators.</p>
+      </article>
+
+      <!-- 04. QUICK SETUP 3/4: DIETARY PREFERENCES -->
+      <article class="wf-artboard" data-group="setup">
+        <div class="wf-artboard-meta">
+          <span class="wf-screen-id">04 / SETUP 3 OF 4: DIETARY</span>
+          <span class="wf-screen-flow">03 ↔ 05</span>
+        </div>
+        <div class="wf-phone">
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-dots"><span class="wf-dot-sq"></span><span class="wf-dot-sq"></span></div>
+          </div>
+          <div class="wf-body">
+            <div class="wf-header">
+              <span class="wf-icon-box">←</span>
+              <div class="wf-center">
+                <div style="font-size: 12px; font-weight: 800;">Quick Setup</div>
+                <div style="font-size: 10px; color: var(--wf-ink-muted);">Step 3 of 4</div>
+              </div>
+              <span class="wf-icon-box">✕</span>
+            </div>
+            <div class="wf-progress">
+              <span class="wf-seg on"></span><span class="wf-seg on"></span><span class="wf-seg on"></span><span class="wf-seg"></span>
+            </div>
+
+            <div class="wf-icon-circle">[Utl]</div>
+            <div class="wf-center">
+              <div class="wf-title">Dietary Preferences</div>
+              <p class="wf-subtitle">Multi-select with "No Preference" exclusion.</p>
+            </div>
+
+            <div class="wf-grid-2">
+              <div class="wf-check-card active">
+                <div class="wf-check-top"><span class="wf-tag">Icon</span><span class="wf-checkbox">✓</span></div>
+                <div>Veg Only</div>
+                <div class="wf-subtitle">Pure veg kitchens</div>
+              </div>
+              <div class="wf-check-card">
+                <div class="wf-check-top"><span class="wf-tag">Icon</span><span class="wf-checkbox"></span></div>
+                <div>No Preference</div>
+                <div class="wf-subtitle">Veg &amp; non-veg</div>
+              </div>
+              <div class="wf-check-card">
+                <div class="wf-check-top"><span class="wf-tag">Icon</span><span class="wf-checkbox"></span></div>
+                <div>Light &amp; Fresh</div>
+                <div class="wf-subtitle">Under 450 kcal</div>
+              </div>
+              <div class="wf-check-card active">
+                <div class="wf-check-top"><span class="wf-tag">Icon</span><span class="wf-checkbox">✓</span></div>
+                <div>High Protein</div>
+                <div class="wf-subtitle">30g+ protein bowls</div>
+              </div>
+            </div>
+
+            <div class="wf-box" style="margin-top: auto;">
+              <div class="wf-box-head"><span>Your Selection</span></div>
+              <div class="wf-kv"><span>Days</span><strong>Mon – Fri</strong></div>
+              <div class="wf-kv"><span>Time</span><strong>12:30 – 1:15 PM</strong></div>
+              <div class="wf-kv"><span>Dietary</span><strong>Veg Only, High Protein</strong></div>
+              <div class="wf-kv"><span>Budget</span><span>Not selected yet</span></div>
+            </div>
+          </div>
+          <div class="wf-footer">
+            <div class="wf-btn">Continue →</div>
+          </div>
+        </div>
+        <p class="wf-caption">2×2 multi-select cards with explicit checkbox controls and clean contrast between selected/unselected.</p>
+      </article>
+
+      <!-- 05. QUICK SETUP 4/4: BUDGET RANGE -->
+      <article class="wf-artboard" data-group="setup">
+        <div class="wf-artboard-meta">
+          <span class="wf-screen-id">05 / SETUP 4 OF 4: BUDGET</span>
+          <span class="wf-screen-flow">04 ↔ 06</span>
+        </div>
+        <div class="wf-phone">
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-dots"><span class="wf-dot-sq"></span><span class="wf-dot-sq"></span></div>
+          </div>
+          <div class="wf-body">
+            <div class="wf-header">
+              <span class="wf-icon-box">←</span>
+              <div class="wf-center">
+                <div style="font-size: 12px; font-weight: 800;">Quick Setup</div>
+                <div style="font-size: 10px; color: var(--wf-ink-muted);">Step 4 of 4</div>
+              </div>
+              <span class="wf-icon-box">✕</span>
+            </div>
+            <div class="wf-progress">
+              <span class="wf-seg on"></span><span class="wf-seg on"></span><span class="wf-seg on"></span><span class="wf-seg on"></span>
+            </div>
+
+            <div class="wf-icon-circle">[ ₹ ]</div>
+            <div class="wf-center">
+              <div class="wf-title">Budget Range</div>
+              <p class="wf-subtitle">Set your preferred price cap per meal.</p>
+            </div>
+
+            <div class="wf-stack">
+              <div class="wf-radio-row">
+                <div>Up to ₹150 / meal</div>
+                <span class="wf-radio-dot"></span>
+              </div>
+              <div class="wf-radio-row active">
+                <div>Up to ₹250 / meal <span class="wf-tag solid">Recommended</span></div>
+                <span class="wf-radio-dot"></span>
+              </div>
+              <div class="wf-radio-row">
+                <div>Up to ₹300 / meal</div>
+                <span class="wf-radio-dot"></span>
+              </div>
+            </div>
+
+            <div class="wf-box" style="margin-top: auto;">
+              <div class="wf-box-head"><span>Your Selection</span></div>
+              <div class="wf-kv"><span>Days</span><strong>Mon – Fri</strong></div>
+              <div class="wf-kv"><span>Time</span><strong>12:30 – 1:15 PM</strong></div>
+              <div class="wf-kv"><span>Dietary</span><strong>Veg Only, High Protein</strong></div>
+              <div class="wf-kv"><span>Budget</span><strong>Up to ₹250 / meal</strong></div>
+            </div>
+          </div>
+          <div class="wf-footer">
+            <div class="wf-btn">Build My Lunch Plan →</div>
+          </div>
+        </div>
+        <p class="wf-caption">Final wizard step with ₹ currency units and summary review before generating the weekly dashboard.</p>
+      </article>
+
+      <!-- 06. HOME: THIS WEEK'S LUNCHES -->
+      <article class="wf-artboard" data-group="core">
+        <div class="wf-artboard-meta">
+          <span class="wf-screen-id">06 / THIS WEEK'S LUNCHES</span>
+          <span class="wf-screen-flow">→ 07 Checkout</span>
+        </div>
+        <div class="wf-phone">
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-dots"><span class="wf-dot-sq"></span><span class="wf-dot-sq"></span></div>
+          </div>
+          <div class="wf-body" style="gap: 8px;">
+            <div class="wf-header">
+              <div style="font-size: 13px; font-weight: 800;">[ Logo ] Lunch Composer</div>
+              <span class="wf-icon-box" style="border-radius: 50%;">YA</span>
+            </div>
+
+            <div class="wf-hero-banner">
+              <div class="wf-kv"><span>Next Scheduled Lunch</span><span class="wf-tag solid">Confirmed</span></div>
+              <div class="wf-title">Tue, 12:30 PM</div>
+              <div class="wf-subtitle">Protein Power Bowl • FitBites Kitchen</div>
+              <div class="wf-kv" style="border-top: 1px solid var(--wf-stroke-light); padding-top: 4px;">
+                <span>ETA 25 mins</span><span>94% Reliability</span>
+              </div>
+            </div>
+
+            <div class="wf-kv" style="align-items: center;">
+              <strong style="font-size: 13px;">This Week's Lunches</strong>
+              <span class="wf-link">✎ Edit Plan</span>
+            </div>
+
+            <div class="wf-meal-card">
+              <div class="wf-img-box" style="height: 82px; border: none; border-bottom: 1px solid var(--wf-border); border-radius: 0;">
+                <span class="wf-tag" style="position: absolute; top: 6px; left: 6px;">Tue • 12:30 PM</span>
+                <span class="wf-tag" style="position: absolute; top: 6px; right: 6px;">🔖</span>
+                <span class="wf-img-label">[ Dish Photo 1 ]</span>
+                <span class="wf-tag solid" style="position: absolute; bottom: 6px; left: 6px;">70% OFF</span>
+                <span class="wf-tag" style="position: absolute; bottom: 6px; right: 6px;">25-32m</span>
+              </div>
+              <div class="wf-meal-content">
+                <div class="wf-kv"><strong>[•] Protein Power Bowl</strong><span class="wf-tag solid">4.7 ★</span></div>
+                <div class="wf-kv"><span>FitBites Kitchen • 2.3 km</span><strong>₹249</strong></div>
+                <div class="wf-metrics-3">
+                  <span>450 kcal</span><span>94% On-Time</span><span>34g Protein</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="wf-meal-card">
+              <div class="wf-img-box" style="height: 76px; border: none; border-bottom: 1px solid var(--wf-border); border-radius: 0;">
+                <span class="wf-tag solid" style="position: absolute; top: 6px; left: 6px;">Promoted</span>
+                <span class="wf-tag" style="position: absolute; top: 6px; right: 6px;">🔖</span>
+                <span class="wf-img-label">[ Dish Photo 2 ]</span>
+              </div>
+              <div class="wf-meal-content">
+                <div class="wf-kv"><strong>[•] Mediterranean Paneer Bowl</strong><span class="wf-tag solid">4.6 ★</span></div>
+                <div class="wf-kv"><span>GreenCraft Kitchen • 1.8 km</span><strong>₹229</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="wf-footer">
+            <div class="wf-dock-2">
+              <div class="wf-btn outline">Team Orders</div>
+              <div class="wf-btn">⚡ 1-Tap Order</div>
+            </div>
+          </div>
+        </div>
+        <p class="wf-caption">Hero status banner + 2 distinct meal cards with aligned 3-col nutrition/reliability metrics and single Edit Plan entry.</p>
+      </article>
+
+      <!-- 07. CHECKOUT: PAY-PER-ORDER -->
+      <article class="wf-artboard" data-group="core">
+        <div class="wf-artboard-meta">
+          <span class="wf-screen-id">07 / CHECKOUT: PAY-PER-ORDER</span>
+          <span class="wf-screen-flow">06 ↔ 08 ↔ 09</span>
+        </div>
+        <div class="wf-phone">
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-dots"><span class="wf-dot-sq"></span><span class="wf-dot-sq"></span></div>
+          </div>
+          <div class="wf-body">
+            <div class="wf-header">
+              <span class="wf-icon-box">←</span>
+              <div style="font-size: 13px; font-weight: 800;">Choose Payment Method</div>
+              <span class="wf-link">Edit</span>
+            </div>
+
+            <div class="wf-pay-card active">
+              <div class="wf-kv" style="align-items: center;">
+                <span><strong>[Card] Pay-per-order</strong></span>
+                <span class="wf-tag solid">✓</span>
+              </div>
+              <p class="wf-subtitle" style="padding-left: 34px;">Pay as you go for scheduled days.</p>
+              <div class="wf-pay-price-line"><strong>₹249</strong><span>per meal</span></div>
+            </div>
+
+            <div class="wf-pay-card hatched">
+              <div class="wf-kv" style="align-items: center;">
+                <span><strong>[Bolt] LunchPass Subscription</strong></span>
+                <span class="wf-radio-dot"></span>
+              </div>
+              <p class="wf-subtitle" style="padding-left: 34px;">Weekly pass with locked windows.</p>
+              <div class="wf-pay-price-line">
+                <strong>₹211</strong><span>per meal</span><s>₹249</s><span class="wf-tag solid">SAVE 15%</span>
+              </div>
+              <div class="wf-chips-row" style="justify-content: flex-start; padding-left: 34px;">
+                <span class="wf-tag">Priority Delivery</span>
+                <span class="wf-tag">Guaranteed Slot</span>
+              </div>
+            </div>
+
+            <div class="wf-box solid" style="margin-top: auto;">
+              <div class="wf-box-head"><span>Order Summary</span><span class="wf-link">Edit Plan</span></div>
+              <div class="wf-kv"><span>Number of lunches</span><strong>5 lunches</strong></div>
+              <div class="wf-kv"><span>Price per meal</span><strong>₹249</strong></div>
+              <div class="wf-kv"><span>Delivery time</span><strong>12:30 – 1:15 PM</strong></div>
+              <div class="wf-kv"><span>Delivery days</span><strong>Mon – Fri</strong></div>
+              <div class="wf-kv" style="border-top: 1px solid var(--wf-border); padding-top: 6px; margin-top: 2px;">
+                <strong>Total</strong><strong>₹1,245</strong>
+              </div>
+            </div>
+          </div>
+          <div class="wf-footer">
+            <div class="wf-btn">Confirm &amp; Lock Plan • ₹1,245</div>
+          </div>
+        </div>
+        <p class="wf-caption">Fixed card order (no jumping), hatched placeholder indicating LunchPass gradient treatment, and neutral summary box.</p>
+      </article>
+
+      <!-- 08. CHECKOUT: LUNCHPASS SELECTED -->
+      <article class="wf-artboard" data-group="core">
+        <div class="wf-artboard-meta">
+          <span class="wf-screen-id">08 / CHECKOUT: LUNCHPASS</span>
+          <span class="wf-screen-flow">07 ↔ 09</span>
+        </div>
+        <div class="wf-phone">
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-dots"><span class="wf-dot-sq"></span><span class="wf-dot-sq"></span></div>
+          </div>
+          <div class="wf-body">
+            <div class="wf-header">
+              <span class="wf-icon-box">←</span>
+              <div style="font-size: 13px; font-weight: 800;">Choose Payment Method</div>
+              <span class="wf-link">Edit</span>
+            </div>
+
+            <div class="wf-pay-card">
+              <div class="wf-kv" style="align-items: center;">
+                <span><strong>[Card] Pay-per-order</strong></span>
+                <span class="wf-radio-dot"></span>
+              </div>
+              <p class="wf-subtitle" style="padding-left: 34px;">Pay as you go for scheduled days.</p>
+              <div class="wf-pay-price-line"><strong>₹249</strong><span>per meal</span></div>
+            </div>
+
+            <div class="wf-pay-card hatched active">
+              <div class="wf-kv" style="align-items: center;">
+                <span><strong>[Bolt] LunchPass Subscription</strong></span>
+                <span class="wf-tag solid">✓</span>
+              </div>
+              <p class="wf-subtitle" style="padding-left: 34px;">Weekly pass with locked windows.</p>
+              <div class="wf-pay-price-line">
+                <strong>₹211</strong><span>per meal</span><s>₹249</s><span class="wf-tag solid">SAVE 15%</span>
+              </div>
+              <div class="wf-chips-row" style="justify-content: flex-start; padding-left: 34px;">
+                <span class="wf-tag">Priority Delivery</span>
+                <span class="wf-tag">Guaranteed Slot</span>
+              </div>
+            </div>
+
+            <div class="wf-box solid" style="margin-top: auto;">
+              <div class="wf-box-head"><span>Order Summary</span><span class="wf-link">Edit Plan</span></div>
+              <div class="wf-kv"><span>Number of lunches</span><strong>5 lunches</strong></div>
+              <div class="wf-kv"><span>Price per meal</span><strong>₹211</strong></div>
+              <div class="wf-kv"><span>Delivery time</span><strong>12:30 – 1:15 PM</strong></div>
+              <div class="wf-kv"><span>LunchPass savings (15%)</span><strong>-₹190</strong></div>
+              <div class="wf-kv" style="border-top: 1px solid var(--wf-border); padding-top: 6px; margin-top: 2px;">
+                <strong>Total</strong><strong>₹1,055</strong>
+              </div>
+            </div>
+          </div>
+          <div class="wf-footer">
+            <div class="wf-btn">Confirm &amp; Lock Plan • ₹1,055</div>
+          </div>
+        </div>
+        <p class="wf-caption">Same card positions on toggle; inline SAVE 15% pill aligns with ₹211 pricing and updates summary savings row.</p>
+      </article>
+
+      <!-- 09. ORDER TRACKING -->
+      <article class="wf-artboard" data-group="core">
+        <div class="wf-artboard-meta">
+          <span class="wf-screen-id">09 / ORDER TRACKING</span>
+          <span class="wf-screen-flow">→ 06 Home</span>
+        </div>
+        <div class="wf-phone">
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-dots"><span class="wf-dot-sq"></span><span class="wf-dot-sq"></span></div>
+          </div>
+          <div class="wf-body">
+            <div class="wf-header">
+              <span class="wf-icon-box">←</span>
+              <div style="font-size: 13px; font-weight: 800;">Order Tracking</div>
+              <span class="wf-link">Next Stage</span>
+            </div>
+
+            <div class="wf-meal-card">
+              <div class="wf-img-box" style="height: 92px; border: none; border-bottom: 1px solid var(--wf-border); border-radius: 0;">
+                <span class="wf-img-label">[ Kitchen Prep Illustration ]</span>
+              </div>
+              <div style="padding: 7px 10px; font-size: 10.5px; text-align: center; color: var(--wf-ink-sub);">
+                [Pin] Live map tracking unlocks once out for delivery
+              </div>
+            </div>
+
+            <div class="wf-hero-banner">
+              <div class="wf-kv"><span>Estimated Arrival</span><span class="wf-icon-box" style="width: 24px; height: 24px;">⏱</span></div>
+              <div class="wf-title">25–32 mins</div>
+              <div class="wf-bar-track"><div class="wf-bar-fill"></div></div>
+              <div class="wf-kv"><span>FitBites Kitchen</span><span class="wf-tag">96% On-Time</span></div>
+            </div>
+
+            <div class="wf-box solid" style="flex: 1;">
+              <div class="wf-box-head"><span>Order Status</span><span class="wf-tag">In Kitchen</span></div>
+              <div class="wf-timeline">
+                <div class="wf-tl-step">
+                  <span class="wf-tl-node filled">✓</span>
+                  <div><strong>Order Received</strong><div class="wf-subtitle">9:41 AM</div></div>
+                </div>
+                <div class="wf-tl-step">
+                  <span class="wf-tl-node current">2</span>
+                  <div><strong>Being Prepared</strong><div class="wf-subtitle">Now • Freshly packing</div></div>
+                </div>
+                <div class="wf-tl-step">
+                  <span class="wf-tl-node">3</span>
+                  <div><strong>Out for Delivery</strong><div class="wf-subtitle">Est. 10:05 AM</div></div>
+                </div>
+                <div class="wf-tl-step">
+                  <span class="wf-tl-node">4</span>
+                  <div><strong>Delivered</strong><div class="wf-subtitle">Est. 10:20 AM</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wf-footer">
+            <div class="wf-btn outline">← Back to This Week's Lunches</div>
+          </div>
+        </div>
+        <p class="wf-caption">Dedicated status strip below art box, high-contrast ETA bar, and continuous 4-stage vertical timeline rail.</p>
+      </article>
+
+    </section>
+  </main>
+
+  <script>
+    const grid = document.getElementById('wfGrid');
+    const filterTabs = document.querySelectorAll('[data-filter]');
+    const artboards = document.querySelectorAll('.wf-artboard');
+    const layoutToggleBtn = document.getElementById('layoutToggleBtn');
+
+    filterTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.dataset.filter;
+        artboards.forEach((board) => {
+          const show = filter === 'all' || board.dataset.group === filter;
+          board.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    layoutToggleBtn.addEventListener('click', () => {
+      const strip = grid.classList.toggle('strip-mode');
+      layoutToggleBtn.classList.toggle('active', strip);
+      layoutToggleBtn.textContent = strip ? '3-Column Grid' : 'Horizontal Flow Strip';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Zomato Menu to Meal
+
+Interactive mobile web prototype and low-fidelity wireframes for the **Zomato Weekday Lunch Composer** flow (9 screens).
+
+## Screens Included
+
+1. **Splash & Onboarding** — Brand hero, value propositions, and quick-start / returning-user entry points
+2. **Quick Setup 1/4: Select Weekdays** — Clear active/inactive day toggles (`Mon`–`Fri`), presets, and live selection summary
+3. **Quick Setup 2/4: Delivery Time** — Explicit PM delivery slot selection with reliability/popularity indicators
+4. **Quick Setup 3/4: Dietary Preferences** — High-contrast 2×2 multi-select cards with smart `No Preference` exclusion
+5. **Quick Setup 4/4: Budget Range** — Clear `₹` per-meal caps with contextual meal descriptions
+6. **This Week's Lunches (Home)** — Scheduled next-lunch hero card, matched dish photography, aligned calorie/on-time/protein metrics, and `1-Tap Order`
+7. **Checkout: Pay-per-order** — Stable card ordering and clean neutral Order Summary
+8. **Checkout: LunchPass Subscription** — Signature warm gold-to-blush gradient, inline high-contrast `SAVE 15%` badge, and live savings calculation
+9. **Order Tracking** — Non-overlapping kitchen prep illustration, ETA progress bar, continuous 4-stage timeline rail, and interactive stage stepper
+
+## Files
+
+- `index.html`, `styles.css`, `app.js` — Interactive mobile prototype (`390×844` viewport + screen switcher + Phone Only mode)
+- `wireframes.html`, `wireframes.css` — Monochrome low-fidelity wireframes board for all 9 screens
+- `assets/` — Dish photography (`protein-power-bowl.jpg`, `mediterranean-bowl.jpg`)
+
+## Local Preview
+
+```bash
+python3 -m http.server 8123
+```
+
+Then open `http://localhost:8123/` for the interactive prototype or `http://localhost:8123/wireframes.html` for the low-fidelity wireframes board.
