@@ -152,6 +152,12 @@ button:focus-visible {
   color: var(--z-red);
 }
 
+.pill-toggle.active {
+  background: var(--z-ink);
+  border-color: var(--z-ink);
+  color: #FFFFFF;
+}
+
 .panel-desc {
   font-size: 12.5px;
   line-height: 1.5;

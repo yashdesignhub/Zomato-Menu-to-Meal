@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zomato Menu to Meal — Design System &amp; Components</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="design-system.css?v=8" />
+</head>
+<body class="ds-body">
+  <header class="ds-toolbar">
+    <div class="ds-title-group">
+      <span class="ds-badge">DESIGN SYSTEM</span>
+      <div>
+        <h1 class="ds-heading">Zomato Menu to Meal — UI Component Library</h1>
+        <p class="ds-sub">Tokens, typography, interactive controls, cards, and navigation chrome shared across all 9 screens</p>
+      </div>
+    </div>
+    <nav class="ds-nav-links" aria-label="Project pages">
+      <a class="ds-link" href="flow.html?v=8">User Flow</a>
+      <a class="ds-link" href="wireframes.html?v=8">Lo-Fi Wireframes</a>
+      <a class="ds-link" href="index.html?v=8">← Hi-Fi Prototype</a>
+    </nav>
+  </header>
+
+  <div class="ds-layout">
+    <!-- Left Sidebar TOC -->
+    <aside class="ds-sidebar" aria-label="Component categories">
+      <div class="ds-sidebar-label">Foundations</div>
+      <a class="ds-toc-link active" href="#tokens">Color Tokens</a>
+      <a class="ds-toc-link" href="#typography">Typography &amp; Radii</a>
+      <div class="ds-sidebar-label" style="margin-top: 8px;">Components</div>
+      <a class="ds-toc-link" href="#buttons">Buttons &amp; Actions</a>
+      <a class="ds-toc-link" href="#badges">Badges, Pills &amp; Diet Tags</a>
+      <a class="ds-toc-link" href="#inputs">Selection &amp; Form Inputs</a>
+      <a class="ds-toc-link" href="#cards">Cards &amp; Navigation Chrome</a>
+    </aside>
+
+    <!-- Main Component Showcase -->
+    <main class="ds-content">
+
+      <!-- 1. COLOR TOKENS -->
+      <section class="ds-section" id="tokens">
+        <div class="ds-sec-head">
+          <h2 class="ds-sec-title">1. Color Tokens</h2>
+          <span class="ds-sec-sub">Click any swatch to copy its CSS variable or hex value</span>
+        </div>
+
+        <div class="ds-group-label">Brand &amp; Accent</div>
+        <div class="swatch-grid">
+          <button class="swatch-card" type="button" data-copy="--z-red: #E23744">
+            <div class="swatch-color" style="background: #E23744;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Zomato Red</span>
+              <span class="swatch-token">--z-red • #E23744</span>
+            </div>
+          </button>
+          <button class="swatch-card" type="button" data-copy="--z-red-dark: #CB202D">
+            <div class="swatch-color" style="background: #CB202D;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Red Pressed</span>
+              <span class="swatch-token">--z-red-dark • #CB202D</span>
+            </div>
+          </button>
+          <button class="swatch-card" type="button" data-copy="--z-red-soft: #FFF5F5">
+            <div class="swatch-color" style="background: #FFF5F5;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Active Tint</span>
+              <span class="swatch-token">--z-red-soft • #FFF5F5</span>
+            </div>
+          </button>
+          <button class="swatch-card" type="button" data-copy="--z-red-tint: #FDECEC">
+            <div class="swatch-color" style="background: #FDECEC;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Icon Badge Tint</span>
+              <span class="swatch-token">--z-red-tint • #FDECEC</span>
+            </div>
+          </button>
+          <button class="swatch-card" type="button" data-copy="linear-gradient(135deg, #FFECEE 0%, #FFF6DF 50%, #FDE49B 100%)">
+            <div class="swatch-color" style="background: linear-gradient(135deg, #FFECEE 0%, #FFF6DF 50%, #FDE49B 100%);"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">LunchPass Gradient</span>
+              <span class="swatch-token">#FFECEE → #FDE49B</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="ds-group-label">Neutrals &amp; Surfaces</div>
+        <div class="swatch-grid">
+          <button class="swatch-card" type="button" data-copy="--z-ink: #1C1C1C">
+            <div class="swatch-color" style="background: #1C1C1C;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Primary Ink</span>
+              <span class="swatch-token">--z-ink • #1C1C1C</span>
+            </div>
+          </button>
+          <button class="swatch-card" type="button" data-copy="--z-ink-secondary: #59606B">
+            <div class="swatch-color" style="background: #59606B;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Secondary Ink</span>
+              <span class="swatch-token">--z-ink-secondary • #59606B</span>
+            </div>
+          </button>
+          <button class="swatch-card" type="button" data-copy="--z-bg: #F4F5F7">
+            <div class="swatch-color" style="background: #F4F5F7;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Canvas Background</span>
+              <span class="swatch-token">--z-bg • #F4F5F7</span>
+            </div>
+          </button>
+          <button class="swatch-card" type="button" data-copy="--z-border: #E6E9EE">
+            <div class="swatch-color" style="background: #E6E9EE;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Hairline Border</span>
+              <span class="swatch-token">--z-border • #E6E9EE</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="ds-group-label">Semantic &amp; Offers</div>
+        <div class="swatch-grid">
+          <button class="swatch-card" type="button" data-copy="--z-green: #24963F">
+            <div class="swatch-color" style="background: #24963F;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Zomato Green</span>
+              <span class="swatch-token">--z-green • #24963F</span>
+            </div>
+          </button>
+          <button class="swatch-card" type="button" data-copy="--z-blue: #256FEF">
+            <div class="swatch-color" style="background: #256FEF;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Offer Blue</span>
+              <span class="swatch-token">--z-blue • #256FEF</span>
+            </div>
+          </button>
+          <button class="swatch-card" type="button" data-copy="--z-amber-bg: #FEF3C7">
+            <div class="swatch-color" style="background: #FEF3C7;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Popular Amber Bg</span>
+              <span class="swatch-token">--z-amber-bg • #FEF3C7</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. TYPOGRAPHY & RADII -->
+      <section class="ds-section" id="typography">
+        <div class="ds-sec-head">
+          <h2 class="ds-sec-title">2. Typography &amp; Corner Radii</h2>
+          <span class="ds-sec-sub">Plus Jakarta Sans with tabular numerals for prices, times, and metrics</span>
+        </div>
+
+        <div class="type-stack">
+          <div class="type-row">
+            <div class="type-spec">Hero Display<br/>27px / 800 / -0.03em</div>
+            <div style="font-size: 27px; font-weight: 800; letter-spacing: -0.03em;">Set once. Eat smart all week.</div>
+          </div>
+          <div class="type-row">
+            <div class="type-spec">Step / Section Heading<br/>22px / 800 / -0.025em</div>
+            <div style="font-size: 22px; font-weight: 800; letter-spacing: -0.025em;">Select Weekdays</div>
+          </div>
+          <div class="type-row">
+            <div class="type-spec">Meal Card Title<br/>16px / 800 / -0.02em</div>
+            <div style="font-size: 16px; font-weight: 800; letter-spacing: -0.02em;">Protein Power Bowl</div>
+          </div>
+          <div class="type-row">
+            <div class="type-spec">Body &amp; Subtitle<br/>13.5px / 500 / 1.4</div>
+            <div style="font-size: 13.5px; color: var(--z-ink-secondary);">Auto-schedule curated weekday lunches delivered in your exact time slot.</div>
+          </div>
+          <div class="type-row">
+            <div class="type-spec">Tabular Prices &amp; ETA<br/>21px / 800 / tabular-nums</div>
+            <div class="tabular" style="font-size: 21px; font-weight: 800;">₹211 / meal • ₹1,055 • 25–32 mins</div>
+          </div>
+        </div>
+
+        <div class="ds-group-label">Radius Scale</div>
+        <div class="radius-grid">
+          <div class="radius-box" style="border-radius: 8px;"><strong>Small</strong><span>--radius-sm • 8px</span></div>
+          <div class="radius-box" style="border-radius: 12px;"><strong>Medium</strong><span>--radius-md • 12px</span></div>
+          <div class="radius-box" style="border-radius: 16px;"><strong>Large</strong><span>--radius-lg • 16px</span></div>
+          <div class="radius-box" style="border-radius: 20px;"><strong>X-Large</strong><span>--radius-xl • 20px</span></div>
+          <div class="radius-box" style="border-radius: 9999px;"><strong>Pill</strong><span>--radius-full</span></div>
+        </div>
+      </section>
+
+      <!-- 3. BUTTONS & INTERACTIVE CONTROLS -->
+      <section class="ds-section" id="buttons">
+        <div class="ds-sec-head">
+          <h2 class="ds-sec-title">3. Buttons &amp; Actions</h2>
+          <span class="ds-sec-sub">Minimum 44–50px height targets on primary and dock controls</span>
+        </div>
+
+        <div class="comp-grid">
+          <div class="comp-tile">
+            <div class="comp-tile-head">
+              <span class="comp-name">Primary CTA</span>
+              <span class="comp-class">.btn-primary</span>
+            </div>
+            <button class="btn-primary" type="button">
+              Continue
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <button class="btn-primary" type="button" disabled>Disabled State (0 days)</button>
+          </div>
+
+          <div class="comp-tile dark-red">
+            <div class="comp-tile-head">
+              <span class="comp-name">Onboarding Hero CTA</span>
+              <span class="comp-class">.btn-white</span>
+            </div>
+            <button class="btn-white" type="button">
+              Start Composing
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <button class="onb-secondary-link" type="button">Already have a plan? View This Week</button>
+          </div>
+
+          <div class="comp-tile">
+            <div class="comp-tile-head">
+              <span class="comp-name">Home Dock Actions</span>
+              <span class="comp-class">.home-dock</span>
+            </div>
+            <div class="home-dock" style="padding: 0; border: none; background: transparent;">
+              <button class="btn-secondary-dock" type="button">Team Orders</button>
+              <button class="btn-primary-dock" type="button">1-Tap Order</button>
+            </div>
+          </div>
+
+          <div class="comp-tile">
+            <div class="comp-tile-head">
+              <span class="comp-name">Header, Link &amp; Bookmark</span>
+              <span class="comp-class">.icon-btn / .bookmark-btn</span>
+            </div>
+            <div class="comp-row">
+              <button class="icon-btn" type="button" aria-label="Back">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button class="icon-btn" type="button" aria-label="Close">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+              <button class="link-action" type="button">Edit Plan</button>
+              <button class="bookmark-btn" type="button" style="position: static;" data-ds-bookmark aria-label="Toggle bookmark">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. BADGES, PILLS & STATUS INDICATORS -->
+      <section class="ds-section" id="badges">
+        <div class="ds-sec-head">
+          <h2 class="ds-sec-title">4. Badges, Pills &amp; Status Indicators</h2>
+          <span class="ds-sec-sub">Semantic rating, discount, dietary, and reliability tags</span>
+        </div>
+
+        <div class="comp-grid">
+          <div class="comp-tile">
+            <div class="comp-tile-head">
+              <span class="comp-name">Ratings &amp; Discounts</span>
+              <span class="comp-class">.rating-pill / .save-badge</span>
+            </div>
+            <div class="comp-row">
+              <span class="rating-pill tabular">4.7 ★</span>
+              <span class="save-badge">SAVE 15%</span>
+              <span class="offer-tag" style="position: static;">70% OFF up to ₹120</span>
+            </div>
+          </div>
+
+          <div class="comp-tile">
+            <div class="comp-tile-head">
+              <span class="comp-name">Schedule &amp; Micro Badges</span>
+              <span class="comp-class">.micro-badge / .eta-tag</span>
+            </div>
+            <div class="comp-row">
+              <span class="micro-badge">94% On-Time</span>
+              <span class="micro-badge popular">Most Popular</span>
+              <span class="eta-tag tabular" style="position: static; border: 1px solid var(--z-border);">25–32 mins</span>
+              <span class="badge-promoted" style="position: static;">Promoted • Wed Slot</span>
+            </div>
+          </div>
+
+          <div class="comp-tile">
+            <div class="comp-tile-head">
+              <span class="comp-name">Veg / Non-Veg &amp; Perks</span>
+              <span class="comp-class">.diet-indicator / .perk-pill</span>
+            </div>
+            <div class="comp-row">
+              <span class="diet-indicator" title="Pure Veg"></span>
+              <span style="font-size: 12.5px; font-weight: 600;">Pure Veg</span>
+              <span class="diet-indicator non-veg" title="Non-Veg"></span>
+              <span style="font-size: 12.5px; font-weight: 600;">Non-Veg</span>
+              <span class="perk-pill">Priority Delivery</span>
+              <span class="perk-pill">Guaranteed Slot</span>
+            </div>
+          </div>
+
+          <div class="comp-tile dark-red">
+            <div class="comp-tile-head">
+              <span class="comp-name">Confirmed Hero Pill</span>
+              <span class="comp-class">.status-pill-confirmed</span>
+            </div>
+            <div class="comp-row">
+              <span class="status-pill-confirmed">
+                <span class="dot"></span>
+                Confirmed
+              </span>
+              <span class="onb-chip">Scheduled Slots</span>
+              <span class="onb-chip">Save 15% Weekly</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SELECTION & FORM INPUTS -->
+      <section class="ds-section" id="inputs">
+        <div class="ds-sec-head">
+          <h2 class="ds-sec-title">5. Interactive Selection &amp; Form Inputs</h2>
+          <span class="ds-sec-sub">Click any control below to test live selected/unselected states</span>
+        </div>
+
+        <div class="comp-grid">
+          <div class="comp-tile">
+            <div class="comp-tile-head">
+              <span class="comp-name">Weekday Toggle Pills</span>
+              <span class="comp-class">.day-pill</span>
+            </div>
+            <div class="weekday-row" id="dsWeekdayRow" style="margin-bottom: 0;">
+              <button class="day-pill selected" type="button" data-day="Mon"><span>Mon</span><span class="day-dot"></span></button>
+              <button class="day-pill selected" type="button" data-day="Tue"><span>Tue</span><span class="day-dot"></span></button>
+              <button class="day-pill selected" type="button" data-day="Wed"><span>Wed</span><span class="day-dot"></span></button>
+              <button class="day-pill selected" type="button" data-day="Thu"><span>Thu</span><span class="day-dot"></span></button>
+              <button class="day-pill selected" type="button" data-day="Fri"><span>Fri</span><span class="day-dot"></span></button>
+            </div>
+          </div>
+
+          <div class="comp-tile">
+            <div class="comp-tile-head">
+              <span class="comp-name">Radio Option Cards</span>
+              <span class="comp-class">.radio-card</span>
+            </div>
+            <div class="option-stack" id="dsRadioDemo" style="margin-bottom: 0;">
+              <button class="radio-card" type="button">
+                <span class="radio-left">
+                  <span class="radio-title-row">
+                    <span class="radio-title tabular">12:00 – 12:45 PM</span>
+                    <span class="micro-badge">94% On-Time</span>
+                  </span>
+                  <span class="radio-sub">Early lunch slot</span>
+                </span>
+                <span class="radio-circle"></span>
+              </button>
+              <button class="radio-card selected" type="button">
+                <span class="radio-left">
+                  <span class="radio-title-row">
+                    <span class="radio-title tabular">12:30 – 1:15 PM</span>
+                    <span class="micro-badge popular">Most Popular</span>
+                  </span>
+                  <span class="radio-sub">Peak office lunch window</span>
+                </span>
+                <span class="radio-circle"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="comp-tile">
+            <div class="comp-tile-head">
+              <span class="comp-name">Dietary Multi-Select Grid</span>
+              <span class="comp-class">.diet-card</span>
+            </div>
+            <div class="diet-grid" id="dsDietDemo" style="margin-bottom: 0;">
+              <button class="diet-card selected" type="button" data-diet="Veg Only">
+                <div class="diet-top">
+                  <span class="diet-icon">🌿</span>
+                  <span class="diet-check">✓</span>
+                </div>
+                <span class="diet-label">Veg Only</span>
+                <span class="diet-sub">Pure vegetarian</span>
+              </button>
+              <button class="diet-card" type="button" data-diet="No Preference">
+                <div class="diet-top">
+                  <span class="diet-icon">🍽️</span>
+                  <span class="diet-check"></span>
+                </div>
+                <span class="diet-label">No Preference</span>
+                <span class="diet-sub">Veg &amp; non-veg</span>
+              </button>
+              <button class="diet-card" type="button" data-diet="Light & Fresh">
+                <div class="diet-top">
+                  <span class="diet-icon">🥗</span>
+                  <span class="diet-check"></span>
+                </div>
+                <span class="diet-label">Light &amp; Fresh</span>
+                <span class="diet-sub">Under 450 kcal</span>
+              </button>
+              <button class="diet-card selected" type="button" data-diet="High Protein">
+                <div class="diet-top">
+                  <span class="diet-icon">⚡</span>
+                  <span class="diet-check">✓</span>
+                </div>
+                <span class="diet-label">High Protein</span>
+                <span class="diet-sub">30g+ protein</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="comp-tile">
+            <div class="comp-tile-head">
+              <span class="comp-name">Payment Method Cards</span>
+              <span class="comp-class">.pay-card / #payCardLunchPass</span>
+            </div>
+            <div class="pay-stack" id="dsPayDemo" style="margin-bottom: 0;">
+              <button class="pay-card selected" type="button" data-plan="pay-per-order">
+                <div class="pay-top">
+                  <div class="pay-title-group">
+                    <span class="pay-icon-box">💳</span>
+                    <span class="pay-name">Pay-per-order</span>
+                  </div>
+                  <span class="pay-check">✓</span>
+                </div>
+                <div class="pay-price-row">
+                  <span class="pay-price tabular">₹249</span>
+                  <span class="pay-unit">per meal</span>
+                </div>
+              </button>
+
+              <button class="pay-card" type="button" data-plan="lunchpass" id="payCardLunchPass">
+                <div class="pay-top">
+                  <div class="pay-title-group">
+                    <span class="pay-icon-box">⚡</span>
+                    <span class="pay-name">LunchPass Subscription</span>
+                  </div>
+                  <span class="pay-check"></span>
+                </div>
+                <div class="pay-price-row">
+                  <span class="pay-price tabular">₹211</span>
+                  <span class="pay-unit">per meal</span>
+                  <span class="pay-strike tabular">₹249</span>
+                  <span class="save-badge">SAVE 15%</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. COMPOSITE CARDS & NAVIGATION CHROME -->
+      <section class="ds-section" id="cards">
+        <div class="ds-sec-head">
+          <h2 class="ds-sec-title">6. Composite Cards &amp; Navigation Chrome</h2>
+          <span class="ds-sec-sub">Production mobile cards shared across Setup, Home, Checkout, and Tracking</span>
+        </div>
+
+        <div class="comp-grid">
+          <!-- Setup Progress Header -->
+          <div class="comp-tile">
+            <div class="comp-tile-head">
+              <span class="comp-name">Setup Step Header</span>
+              <span class="comp-class">.setup-header</span>
+            </div>
+            <div class="comp-row">
+              <button class="pill-toggle active" type="button" data-ds-step="1">Step 1</button>
+              <button class="pill-toggle" type="button" data-ds-step="2">Step 2</button>
+              <button class="pill-toggle" type="button" data-ds-step="3">Step 3</button>
+              <button class="pill-toggle" type="button" data-ds-step="4">Step 4</button>
+            </div>
+            <div class="setup-header" style="border: 1px solid var(--z-border); border-radius: 14px;">
+              <div class="setup-top-row">
+                <span class="icon-btn">←</span>
+                <div class="setup-title-group">
+                  <div class="setup-title">Quick Setup</div>
+                  <div class="setup-step-label" id="dsStepLabel">Step 1 of 4</div>
+                </div>
+                <span class="icon-btn">✕</span>
+              </div>
+              <div class="progress-track" id="dsProgressTrack">
+                <div class="progress-seg filled"></div>
+                <div class="progress-seg"></div>
+                <div class="progress-seg"></div>
+                <div class="progress-seg"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Next Lunch Hero Card -->
+          <div class="comp-tile">
+            <div class="comp-tile-head">
+              <span class="comp-name">Next Lunch Hero Card</span>
+              <span class="comp-class">.next-lunch-card</span>
+            </div>
+            <div class="next-lunch-card" style="margin-bottom: 0;">
+              <div class="next-top">
+                <span class="next-kicker">Next Scheduled Lunch</span>
+                <span class="status-pill-confirmed"><span class="dot"></span>Confirmed</span>
+              </div>
+              <div class="next-time tabular">Tue, 12:30 PM</div>
+              <div class="next-dish-line">Protein Power Bowl • FitBites Kitchen</div>
+              <div class="next-meta-row">
+                <span class="next-meta-item tabular">ETA 25 mins</span>
+                <span class="next-meta-item tabular">94% On-Time Reliability</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Meal Card -->
+          <div class="comp-tile">
+            <div class="comp-tile-head">
+              <span class="comp-name">Meal Card</span>
+              <span class="comp-class">.meal-card</span>
+            </div>
+            <article class="meal-card" style="margin-bottom: 0;">
+              <div class="meal-media">
+                <img src="assets/protein-power-bowl.jpg" alt="Protein Power Bowl" />
+                <div class="meal-scrim-bottom"></div>
+                <span class="badge-slot tabular">Tue • 12:30 PM</span>
+                <button class="bookmark-btn" type="button" data-ds-bookmark aria-label="Bookmark">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                </button>
+                <span class="offer-tag">70% OFF up to ₹120</span>
+                <span class="eta-tag tabular">25–32 mins</span>
+              </div>
+              <div class="meal-body">
+                <div class="meal-title-row">
+                  <div class="meal-title-wrap">
+                    <span class="diet-indicator non-veg"></span>
+                    <h3 class="meal-name">Protein Power Bowl</h3>
+                  </div>
+                  <span class="rating-pill tabular">4.7 ★</span>
+                </div>
+                <div class="meal-sub-row">
+                  <span>FitBites Kitchen • 2.3 km</span>
+                  <span class="meal-price tabular">₹249</span>
+                </div>
+                <div class="meal-metrics">
+                  <div class="metric-cell"><div><span class="metric-val tabular">450 kcal</span><span class="metric-lbl">Calories</span></div></div>
+                  <div class="metric-cell"><div><span class="metric-val tabular">94%</span><span class="metric-lbl">On-Time</span></div></div>
+                  <div class="metric-cell"><div><span class="metric-val tabular">34g</span><span class="metric-lbl">Protein</span></div></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Order Summary + Timeline -->
+          <div class="comp-tile">
+            <div class="comp-tile-head">
+              <span class="comp-name">Order Summary &amp; Timeline</span>
+              <span class="comp-class">.summary-card / .timeline-card</span>
+            </div>
+            <div class="summary-card">
+              <div class="summary-head">
+                <span class="summary-title">Order Summary</span>
+                <span class="link-action">Edit Plan</span>
+              </div>
+              <div class="summary-line"><span class="lbl">Number of lunches</span><span class="val tabular">5 lunches</span></div>
+              <div class="summary-line savings"><span class="lbl">LunchPass savings (15%)</span><span class="val tabular">-₹190</span></div>
+              <div class="summary-total-row">
+                <div><div class="total-lbl">Total</div><div class="total-sub">Charged weekly</div></div>
+                <div class="total-amt tabular">₹1,055</div>
+              </div>
+            </div>
+
+            <div class="comp-row" style="margin-top: 4px;">
+              <button class="pill-toggle" type="button" data-ds-stage="0">Received</button>
+              <button class="pill-toggle active" type="button" data-ds-stage="1">Preparing</button>
+              <button class="pill-toggle" type="button" data-ds-stage="2">On Way</button>
+              <button class="pill-toggle" type="button" data-ds-stage="3">Delivered</button>
+            </div>
+            <div class="timeline-card" id="dsTimelineDemo">
+              <div class="timeline-list">
+                <div class="timeline-step done" data-stage="0">
+                  <div class="timeline-rail"><div class="timeline-node">✓</div></div>
+                  <div class="timeline-content"><div class="timeline-title">Order Received</div><div class="timeline-time tabular">9:41 AM</div></div>
+                </div>
+                <div class="timeline-step current" data-stage="1">
+                  <div class="timeline-rail"><div class="timeline-node">2</div></div>
+                  <div class="timeline-content"><div class="timeline-title">Being Prepared</div><div class="timeline-time">Now • Packing</div></div>
+                </div>
+                <div class="timeline-step upcoming" data-stage="2">
+                  <div class="timeline-rail"><div class="timeline-node">3</div></div>
+                  <div class="timeline-content"><div class="timeline-title">Out for Delivery</div><div class="timeline-time tabular">Est. 10:05 AM</div></div>
+                </div>
+                <div class="timeline-step upcoming" data-stage="3">
+                  <div class="timeline-rail"><div class="timeline-node">4</div></div>
+                  <div class="timeline-content"><div class="timeline-title">Delivered</div><div class="timeline-time tabular">Est. 10:20 AM</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="ds-toast" id="dsToast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="dist/design-system.js?v=8"></script>
+</body>
+</html>
