@@ -1,6 +1,6 @@
 # Zomato Menu to Meal
 
-Interactive mobile web prototype and low-fidelity wireframes for the **Zomato Weekday Lunch Composer** flow (9 screens).
+Interactive mobile web prototype and low-fidelity wireframes for the **Zomato Weekday Lunch Composer** flow (9 screens), built with strict **TypeScript**.
 
 ## Screens Included
 
@@ -14,16 +14,21 @@ Interactive mobile web prototype and low-fidelity wireframes for the **Zomato We
 8. **Checkout: LunchPass Subscription** — Signature warm gold-to-blush gradient, inline high-contrast `SAVE 15%` badge, and live savings calculation
 9. **Order Tracking** — Non-overlapping kitchen prep illustration, ETA progress bar, continuous 4-stage timeline rail, and interactive stage stepper
 
-## Files
+## Tech & Files
 
-- `index.html`, `styles.css`, `app.js` — Interactive mobile prototype (`390×844` viewport + screen switcher + Phone Only mode)
+- `src/types.ts`, `src/app.ts`, `src/wireframes.ts` — Strict TypeScript source (`tsconfig.json`)
+- `dist/` — Compiled ES2020 modules loaded by `index.html` and `wireframes.html`
+- `index.html`, `styles.css` — Interactive mobile prototype (`390×844` viewport + screen switcher + Phone Only mode)
 - `wireframes.html`, `wireframes.css` — Monochrome low-fidelity wireframes board for all 9 screens
 - `assets/` — Dish photography (`protein-power-bowl.jpg`, `mediterranean-bowl.jpg`)
 
-## Local Preview
+## Development & Preview
 
 ```bash
-python3 -m http.server 8123
+npm install
+npm run typecheck
+npm run build
+npm run preview
 ```
 
 Then open `http://localhost:8123/` for the interactive prototype or `http://localhost:8123/wireframes.html` for the low-fidelity wireframes board.

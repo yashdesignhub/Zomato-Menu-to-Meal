@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="wireframes.css" />
+  <link rel="stylesheet" href="wireframes.css?v=6" />
 </head>
 <body>
   <header class="wf-toolbar">
@@ -23,7 +23,7 @@
       <button class="wf-tab" data-filter="setup">Onboarding &amp; Setup (1–5)</button>
       <button class="wf-tab" data-filter="core">Home, Checkout &amp; Tracking (6–9)</button>
       <button class="wf-tab" id="layoutToggleBtn">Horizontal Flow Strip</button>
-      <a class="wf-link-hifi" href="index.html?v=4">← Open Hi-Fi Prototype</a>
+      <a class="wf-link-hifi" href="index.html?v=6">← Open Hi-Fi Prototype</a>
     </div>
   </header>
 
@@ -573,29 +573,6 @@
     </section>
   </main>
 
-  <script>
-    const grid = document.getElementById('wfGrid');
-    const filterTabs = document.querySelectorAll('[data-filter]');
-    const artboards = document.querySelectorAll('.wf-artboard');
-    const layoutToggleBtn = document.getElementById('layoutToggleBtn');
-
-    filterTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        filterTabs.forEach((t) => t.classList.remove('active'));
-        tab.classList.add('active');
-        const filter = tab.dataset.filter;
-        artboards.forEach((board) => {
-          const show = filter === 'all' || board.dataset.group === filter;
-          board.classList.toggle('hidden', !show);
-        });
-      });
-    });
-
-    layoutToggleBtn.addEventListener('click', () => {
-      const strip = grid.classList.toggle('strip-mode');
-      layoutToggleBtn.classList.toggle('active', strip);
-      layoutToggleBtn.textContent = strip ? '3-Column Grid' : 'Horizontal Flow Strip';
-    });
-  </script>
+  <script type="module" src="dist/wireframes.js?v=6"></script>
 </body>
 </html>
