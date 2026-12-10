@@ -430,7 +430,14 @@ function initLunchComposer() {
         'pay-lunchpass',
         'tracking',
     ];
-    const requestedScreen = new URLSearchParams(window.location.search).get('screen');
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('embed') === '1') {
+        document.body.classList.add('embed-mode');
+    }
+    if (params.get('diet') === 'balanced') {
+        state.diet = ['High Protein'];
+    }
+    const requestedScreen = params.get('screen');
     const initialScreen = requestedScreen && validTargets.includes(requestedScreen) ? requestedScreen : 'onboarding';
     updateBindings();
     updateTrackingStage(1);

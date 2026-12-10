@@ -792,7 +792,7 @@ body.deck-mode .deck-pager {
 /* Slide 10: Working Prototype Showcase */
 .proto-strip {
   display: grid;
-  grid-template-columns: repeat(5, minmax(170px, 1fr));
+  grid-template-columns: repeat(5, minmax(185px, 1fr));
   gap: 14px;
   overflow-x: auto;
   padding: 4px 2px 8px;
@@ -804,7 +804,7 @@ body.deck-mode .deck-pager {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   transition: transform 0.15s ease;
 }
 
@@ -814,68 +814,37 @@ body.deck-mode .deck-pager {
 
 .mini-bezel {
   width: 100%;
-  aspect-ratio: 9 / 19;
-  border-radius: 24px;
+  border-radius: 26px;
   padding: 6px;
-  background: #18181B;
-  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
+  background: linear-gradient(145deg, #27272A 0%, #111113 100%);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16);
 }
 
-.mini-screen {
+.mini-embed-wrap {
   width: 100%;
-  height: 100%;
-  border-radius: 19px;
-  background: #FFFFFF;
+  aspect-ratio: 390 / 844;
+  border-radius: 21px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  padding: 10px;
-  font-size: 10px;
+  background: #FFFFFF;
   position: relative;
 }
 
-.mini-screen.red-bg {
-  background: linear-gradient(170deg, #E63946 0%, #C61F2D 100%);
-  color: #FFFFFF;
-  justify-content: space-between;
-  text-align: center;
+.mini-embed-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 390px;
+  height: 844px;
+  border: none;
+  transform-origin: top left;
+  pointer-events: none;
+  display: block;
 }
 
 .mini-cap {
   font-size: 12px;
   font-weight: 700;
   color: var(--cs-ink-sub);
-}
-
-.mini-pill {
-  padding: 4px 8px;
-  border-radius: 6px;
-  border: 1px solid var(--cs-border);
-  font-size: 9px;
-  font-weight: 700;
-  text-align: center;
-}
-
-.mini-pill.red {
-  background: var(--cs-red);
-  border-color: var(--cs-red);
-  color: #FFFFFF;
-}
-
-.mini-cta {
-  margin-top: auto;
-  background: var(--cs-red);
-  color: #FFFFFF;
-  font-size: 9.5px;
-  font-weight: 700;
-  text-align: center;
-  padding: 7px 6px;
-  border-radius: 8px;
-}
-
-.mini-cta.white {
-  background: #FFFFFF;
-  color: var(--cs-red);
 }
 
 .proto-cta-dark {

@@ -32,6 +32,19 @@ function initCaseStudy() {
         else if (isDeckMode) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+        window.requestAnimationFrame(scaleEmbeds);
+    }
+    function scaleEmbeds() {
+        document.querySelectorAll('.mini-embed-wrap').forEach((wrap) => {
+            const frame = wrap.querySelector('.mini-embed-frame');
+            if (!frame)
+                return;
+            const w = wrap.clientWidth;
+            if (w > 0) {
+                const scale = w / 390;
+                frame.style.transform = `scale(${scale})`;
+            }
+        });
     }
     function setMode(deck) {
         isDeckMode = deck;
@@ -39,6 +52,7 @@ function initCaseStudy() {
         scrollModeBtn.classList.toggle('active', !deck);
         deckModeBtn.classList.toggle('active', deck);
         setActiveSlide(activeIndex, false);
+        window.requestAnimationFrame(scaleEmbeds);
     }
     scrollModeBtn.addEventListener('click', () => setMode(false));
     deckModeBtn.addEventListener('click', () => setMode(true));
@@ -59,6 +73,8 @@ function initCaseStudy() {
             setActiveSlide(activeIndex - 1, false);
         }
     });
+    window.addEventListener('resize', scaleEmbeds);
     setActiveSlide(0, false);
+    scaleEmbeds();
 }
 initCaseStudy();

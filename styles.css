@@ -1919,6 +1919,42 @@ button:focus-visible {
   transform: translateX(-50%) translateY(0);
 }
 
+/* Embed mode for Case Study miniature phone previews */
+body.embed-mode {
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+body.embed-mode .workspace {
+  display: block;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  max-width: none;
+}
+
+body.embed-mode .panel-left,
+body.embed-mode .floating-restore {
+  display: none !important;
+}
+
+body.embed-mode .phone-stage {
+  gap: 0;
+}
+
+body.embed-mode .phone-bezel {
+  width: 390px;
+  height: 844px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.embed-mode .phone-screen {
+  border-radius: 0;
+}
+
 /* Responsive fallback for smaller viewports */
 @media (max-width: 1140px) {
   .workspace {

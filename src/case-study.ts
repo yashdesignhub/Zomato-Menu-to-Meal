@@ -35,6 +35,19 @@ function initCaseStudy(): void {
     } else if (isDeckMode) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    window.requestAnimationFrame(scaleEmbeds);
+  }
+
+  function scaleEmbeds(): void {
+    document.querySelectorAll<HTMLElement>('.mini-embed-wrap').forEach((wrap) => {
+      const frame = wrap.querySelector<HTMLIFrameElement>('.mini-embed-frame');
+      if (!frame) return;
+      const w = wrap.clientWidth;
+      if (w > 0) {
+        const scale = w / 390;
+        frame.style.transform = `scale(${scale})`;
+      }
+    });
   }
 
   function setMode(deck: boolean): void {
@@ -43,6 +56,7 @@ function initCaseStudy(): void {
     scrollModeBtn.classList.toggle('active', !deck);
     deckModeBtn.classList.toggle('active', deck);
     setActiveSlide(activeIndex, false);
+    window.requestAnimationFrame(scaleEmbeds);
   }
 
   scrollModeBtn.addEventListener('click', () => setMode(false));
@@ -66,7 +80,9 @@ function initCaseStudy(): void {
     }
   });
 
+  window.addEventListener('resize', scaleEmbeds);
   setActiveSlide(0, false);
+  scaleEmbeds();
 }
 
 initCaseStudy();
