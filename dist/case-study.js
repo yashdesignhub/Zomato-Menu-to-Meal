@@ -19,13 +19,16 @@ function initCaseStudy() {
     let activeIndex = 0;
     function scaleEmbeds() {
         document.querySelectorAll('.mini-embed-wrap').forEach((wrap) => {
-            const frame = wrap.querySelector('.mini-embed-frame');
-            if (!frame)
-                return;
             const w = wrap.clientWidth;
-            if (w > 0) {
-                const scale = w / 390;
-                frame.style.transform = `scale(${scale})`;
+            if (w <= 0)
+                return;
+            const frame = wrap.querySelector('.mini-embed-frame');
+            if (frame) {
+                frame.style.transform = `scale(${w / 390})`;
+            }
+            const lofi = wrap.querySelector('.lofi-scale-inner');
+            if (lofi) {
+                lofi.style.transform = `scale(${w / 330})`;
             }
         });
     }
