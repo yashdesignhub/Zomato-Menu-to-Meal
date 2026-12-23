@@ -266,8 +266,8 @@ body.deck-mode .deck-pager {
 
 /* Slide 1: Cover Hero */
 .cs-cover {
-  background: linear-gradient(145deg, #E63946 0%, #D92638 60%, #B81725 100%);
-  border-color: #B81725;
+  background: #1C1C1C;
+  border-color: #1C1C1C;
   color: #FFFFFF;
   min-height: 520px;
   justify-content: center;
@@ -360,14 +360,14 @@ body.deck-mode .deck-pager {
 
 .slide-pill-title {
   display: inline-block;
-  background: var(--cs-red);
-  color: #FFFFFF;
-  font-size: 22px;
+  background: transparent;
+  color: var(--cs-ink);
+  font-size: 26px;
   font-weight: 800;
-  letter-spacing: -0.02em;
-  padding: 9px 20px;
-  border-radius: 12px;
-  box-shadow: 0 6px 16px rgba(226, 55, 68, 0.22);
+  letter-spacing: -0.025em;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 /* Goal / Objective Banner */
@@ -1283,8 +1283,8 @@ body.deck-mode .deck-pager {
     min-height: 380px;
   }
   .slide-pill-title {
-    font-size: 16px;
-    padding: 7px 14px;
+    font-size: 20px;
+    padding: 0;
     max-width: 100%;
   }
   .cs-card {

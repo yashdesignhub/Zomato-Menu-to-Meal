@@ -323,7 +323,7 @@ button:focus-visible {
 
 .status-bar.on-red {
   color: #FFFFFF;
-  background: transparent;
+  background: #E63946;
 }
 
 .dynamic-island {
