@@ -249,6 +249,19 @@ body.deck-mode .deck-pager {
   flex-direction: column;
   gap: 24px;
   scroll-margin-top: 124px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.grid-research-sec > *,
+.grid-primary > *,
+.grid-comp > *,
+.persona-layout > *,
+.grid-journey > *,
+.grid-2col > *,
+.journey-bottom-grid > *,
+.col-stack {
+  min-width: 0;
 }
 
 /* Slide 1: Cover Hero */
@@ -556,9 +569,13 @@ body.deck-mode .deck-pager {
 }
 
 .cs-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border: 1px solid var(--cs-border);
   border-radius: 18px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   background: var(--cs-surface);
 }
 
@@ -1241,5 +1258,42 @@ body.deck-mode .deck-pager {
   }
   .journey-bottom-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .cs-toolbar {
+    padding: 10px 14px;
+  }
+  .cs-rail {
+    padding: 8px 12px;
+    justify-content: flex-start;
+  }
+  .cs-deck {
+    padding: 14px 10px 64px;
+    gap: 18px;
+  }
+  .cs-slide {
+    padding: 18px 14px;
+    border-radius: 18px;
+    gap: 16px;
+  }
+  .cs-cover {
+    padding: 40px 20px;
+    min-height: 380px;
+  }
+  .slide-pill-title {
+    font-size: 16px;
+    padding: 7px 14px;
+    max-width: 100%;
+  }
+  .cs-card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+  .cs-table th,
+  .cs-table td {
+    padding: 10px;
+    font-size: 12px;
   }
 }
